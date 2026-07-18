@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ================================================================
+   SATVIAN — GLOBAL DESIGN SYSTEM
+   ================================================================ */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --green-primary:   #4AB678;
+    --green-highlight: #78FFB4;
+    --green-secondary: #1E3A28;
+    --core-white:      #F5F5F5;
   }
+
+  html {
+    scroll-behavior: auto;
+    background: #000;
+    color: #fff;
+  }
+
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+  body {
+    background: #000;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  * { box-sizing: border-box; }
+  ::selection { background: #4AB678; color: #000; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Film Grain */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Typography */
+.text-headline {
+  font-size: clamp(2.2rem, 5.5vw, 5.5rem);
+  font-weight: 200;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.08;
+}
+.text-subhead {
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.65;
+  max-width: 54ch;
+}
+.text-body {
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.8;
+  max-width: 60ch;
+}
+
+/* Scroll indicator */
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(8px); opacity: 0.35; }
+}
+.scroll-indicator { animation: scroll-bounce 1.8s ease-in-out infinite; }
+
+/* Glass card */
+.glass-card {
+  background: rgba(8, 18, 12, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(74, 182, 120, 0.22);
+  border-radius: 16px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.glass-card:hover {
+  border-color: rgba(74, 182, 120, 0.55);
+  box-shadow: 0 0 36px rgba(74, 182, 120, 0.13);
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: #4AB678;
+  color: #000;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  background: #78FFB4;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(74, 182, 120, 0.38);
+}
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 2rem;
+  background: transparent;
+  color: #4AB678;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  font-size: 0.85rem;
+  border: 1px solid #4AB678;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transition: background 0.2s, transform 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-outline:hover {
+  background: rgba(74, 182, 120, 0.1);
+  transform: translateY(-2px);
+}
+
+/* NDVI app card */
+.ndvi-app-card {
+  background: rgba(0,0,0,0.85);
+  border: 1px solid rgba(74,182,120,0.5);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  backdrop-filter: blur(12px);
+}
+.ndvi-badge-healthy {
+  display: inline-block;
+  background: rgba(74,182,120,0.18);
+  color: #78FFB4;
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* Coming soon badge */
+.badge-coming-soon {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #000;
+  background: #4AB678;
+  border-radius: 3px;
+  padding: 0.1rem 0.45rem;
+}
+
+/* Language morph */
+.morph-word {
+  font-size: clamp(5rem, 18vw, 15rem);
+  font-weight: 100;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #4AB678;
+  display: block;
+  text-align: center;
+}
+
+/* Youth badges */
+.youth-badge {
+  border: 1.5px solid #4AB678;
+  border-radius: 12px;
+  padding: 1.4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  background: rgba(30,58,40,0.3);
+  backdrop-filter: blur(8px);
+}
+
+/* Footer */
+.footer-link {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+.footer-link:hover { color: #4AB678; }
+
+/* Section pill */
+.section-pill {
+  display: inline-block;
+  border: 1px solid rgba(74,182,120,0.4);
+  color: #4AB678;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+
+/* Counter */
+.counter-num {
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 100;
+  letter-spacing: 0.04em;
+  color: #4AB678;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Divider */
+.green-line {
+  width: 60px;
+  height: 1px;
+  background: #4AB678;
+  margin: 1.5rem auto;
+  opacity: 0.5;
 }
