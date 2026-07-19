@@ -21,7 +21,8 @@ const CONVERSATION = [
   },
   {
     from: "satvian",
-    text: "💊 Ferrous Sulphate (FeSO₄) 2% ਘੋਲ ਛਿੜਕੋ। ਅਗਲੇ 7–10 ਦਿਨਾਂ ਵਿੱਚ ਸੁਧਾਰ ਦਿਖੇਗਾ।",
+    icon: "remedy",
+    text: "Ferrous Sulphate (FeSO₄) 2% ਘੋਲ ਛਿੜਕੋ। ਅਗਲੇ 7–10 ਦਿਨਾਂ ਵਿੱਚ ਸੁਧਾਰ ਦਿਖੇਗਾ।",
     sub: "Spray 2% Ferrous Sulphate solution. Improvement in 7–10 days.",
     delay: 4200,
     isTyping: true,
@@ -37,7 +38,8 @@ const CONVERSATION = [
   },
   {
     from: "satvian",
-    text: "⛅ ਲੁਧਿਆਣਾ ਮੌਸਮ: ਕੱਲ੍ਹ ਸਵੇਰੇ 70% ਮੀਂਹ। ਪਰਸੋਂ ਸਵੇਰੇ 6–10 ਵਜੇ ਛਿੜਕੋ — ਹਵਾ ਘੱਟ ਰਹੇਗੀ।",
+    icon: "weather",
+    text: "ਲੁਧਿਆਣਾ ਮੌਸਮ: ਕੱਲ੍ਹ ਸਵੇਰੇ 70% ਮੀਂਹ। ਪਰਸੋਂ ਸਵੇਰੇ 6–10 ਵਜੇ ਛਿੜਕੋ — ਹਵਾ ਘੱਟ ਰਹੇਗੀ।",
     sub: "Ludhiana weather: 70% rain tomorrow. Spray day-after at 6–10 AM — winds will be calm.",
     delay: 7800,
     isTyping: true,
@@ -46,13 +48,40 @@ const CONVERSATION = [
   },
   {
     from: "satvian",
-    text: "📊 ਅੱਜ ਲੁਧਿਆਣਾ ਮੰਡੀ: ਕਣਕ ₹2,195/ਕੁਇੰਟਲ — MSP ਤੋਂ ₹75 ਉੱਪਰ। ਵੇਚਣ ਦਾ ਚੰਗਾ ਮੌਕਾ।",
+    icon: "market",
+    text: "ਅੱਜ ਲੁਧਿਆਣਾ ਮੰਡੀ: ਕਣਕ ₹2,195/ਕੁਇੰਟਲ — MSP ਤੋਂ ₹75 ਉੱਪਰ। ਵੇਚਣ ਦਾ ਚੰਗਾ ਮੌਕਾ।",
     sub: "Today's mandi: Wheat ₹2,195/quintal — ₹75 above MSP. Good time to sell.",
     delay: 9600,
     isTyping: true,
     typingMs: 900,
   },
 ];
+
+/* ── Premium SVG icon set (no emojis) ── */
+const ICONS = {
+  remedy: (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+      <circle cx="7" cy="7" r="6" stroke="#78FFB4" strokeWidth="1"/>
+      <line x1="7" y1="4" x2="7" y2="10" stroke="#78FFB4" strokeWidth="1.2" strokeLinecap="round"/>
+      <line x1="4" y1="7" x2="10" y2="7" stroke="#78FFB4" strokeWidth="1.2" strokeLinecap="round"/>
+    </svg>
+  ),
+  weather: (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+      <circle cx="7" cy="5.5" r="2.8" stroke="#78FFB4" strokeWidth="1"/>
+      <path d="M2.5 9.5 Q5 7.5 7 9.5 Q9 11.5 11.5 9.5" stroke="#78FFB4" strokeWidth="1" strokeLinecap="round" fill="none"/>
+      <line x1="7" y1="1" x2="7" y2="2.2" stroke="#78FFB4" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="10.8" y1="2.7" x2="9.9" y2="3.6" stroke="#78FFB4" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="3.2" y1="2.7" x2="4.1" y2="3.6" stroke="#78FFB4" strokeWidth="1" strokeLinecap="round"/>
+    </svg>
+  ),
+  market: (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ flexShrink: 0, marginTop: 2 }}>
+      <polyline points="1.5,10.5 4.5,6.5 7,8.5 9.5,4.5 12.5,3.5" stroke="#78FFB4" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="12.5" cy="3.5" r="1.2" fill="#78FFB4"/>
+    </svg>
+  ),
+};
 
 /* ── Typing indicator ── */
 function TypingBubble() {

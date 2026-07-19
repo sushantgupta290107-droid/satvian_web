@@ -342,12 +342,13 @@ export default function HeroScene({ scrollRef, onScrollThrough, showText }) {
       {/* Bottom bar */}
       {showText && (
         <motion.div
+          className="hero-bottom-bar"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.0, duration: 1.0 }}
           style={{
             position: "absolute", bottom: 0, left: 0, right: 0,
-            padding: "2rem clamp(1.5rem,5vw,4rem)",
+            padding: "1.5rem clamp(1.2rem,5vw,4rem)",
             display: "flex", alignItems: "flex-end",
             justifyContent: "space-between",
             pointerEvents: "auto", flexWrap: "wrap", gap: "1rem",

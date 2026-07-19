@@ -435,3 +435,117 @@
   text-transform: uppercase;
   color: rgba(255,255,255,0.35);
 }
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — MOBILE FIRST
+   ═══════════════════════════════════════ */
+
+/* ── Hide nav links on mobile, show only logo + CTA ── */
+@media (max-width: 640px) {
+  .nav-links { display: none !important; }
+
+  .satvian-nav {
+    padding: 0.7rem 1.1rem;
+  }
+
+  /* Smaller headline on mobile */
+  .text-headline {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+    letter-spacing: 0.06em;
+  }
+
+  .text-subhead {
+    font-size: clamp(0.88rem, 3.5vw, 1.1rem);
+  }
+
+  /* Section padding */
+  section {
+    padding-left: 1.1rem  !important;
+    padding-right: 1.1rem !important;
+  }
+
+  /* Glass cards full width */
+  .glass-card {
+    padding: 1.4rem 1.2rem;
+  }
+
+  /* Stats row — 2 per row */
+  .stats-row {
+    gap: 1.5rem 2rem;
+  }
+
+  .stat-num { font-size: 1.3rem; }
+
+  /* Section pill smaller */
+  .section-pill {
+    font-size: 0.58rem;
+    padding: 0.25rem 0.9rem;
+  }
+
+  /* Agent cards */
+  .agent-card {
+    padding: 1.4rem 1.2rem;
+  }
+
+  /* Youth badges — 2 col */
+  .youth-badge {
+    padding: 1.2rem;
+  }
+
+  /* Footer link row — stack */
+  .footer-link {
+    font-size: 0.68rem;
+  }
+
+  /* Demo phone mockup — full width */
+  #demo > div[style] {
+    min-width: unset !important;
+  }
+
+  /* Hide hero bottom trust bar on very small screens */
+  .hero-bottom-bar {
+    display: none !important;
+  }
+}
+
+/* ── Tablet tweaks ── */
+@media (max-width: 768px) {
+  .text-headline {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+  }
+
+  .stats-row {
+    gap: 1.5rem 3rem;
+  }
+
+  /* Constellation / DataFoundation layout */
+  #data-foundation > div {
+    flex-direction: column !important;
+  }
+
+  /* HowItWorks — center everything */
+  #how-it-works .glass-card {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* CTAFooter buttons — stack */
+  #cta-footer [style*="inline-flex"] {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ── Ensure canvas containers fill properly on mobile ── */
+canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+/* ── Prevent horizontal overflow everywhere ── */
+main, section, footer {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
