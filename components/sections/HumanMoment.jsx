@@ -1,12 +1,72 @@
 "use client";
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const WORDS_SPLIT = "Technology should serve the land. Not the other way around.".split(" ");
 
+/* ── Multi-orb parallax glows ── */
+function GlowOrbs({ scrollYProgress }) {
+  const y1 = useTransform(scrollYProgress, [0, 1], [0,  -60]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0,   40]);
+  const y3 = useTransform(scrollYProgress, [0, 1], [0,  -30]);
+
+  return (
+    <>
+      {/* Orb 1 — large central green */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          bottom: "12%", left: "50%",
+          width: 480, height: 180,
+          borderRadius: "50%",
+          background: "radial-gradient(ellipse at center, rgba(74,182,120,0.16) 0%, transparent 70%)",
+          filter: "blur(50px)",
+          pointerEvents: "none",
+          y: y1,
+          x: "-50%",
+        }}
+      />
+      {/* Orb 2 — small left highlight */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: "35%", left: "18%",
+          width: 200, height: 200,
+          borderRadius: "50%",
+          background: "radial-gradient(ellipse at center, rgba(120,255,180,0.07) 0%, transparent 70%)",
+          filter: "blur(40px)",
+          pointerEvents: "none",
+          y: y2,
+        }}
+      />
+      {/* Orb 3 — small right amber */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: "55%", right: "15%",
+          width: 160, height: 160,
+          borderRadius: "50%",
+          background: "radial-gradient(ellipse at center, rgba(182,148,74,0.08) 0%, transparent 70%)",
+          filter: "blur(36px)",
+          pointerEvents: "none",
+          y: y3,
+        }}
+      />
+    </>
+  );
+}
+
 export default function HumanMoment() {
+  const sectionRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
+
   return (
     <section
       id="human-moment"
+      ref={sectionRef}
       style={{
         minHeight: "100vh",
         background: "#000",
@@ -19,20 +79,21 @@ export default function HumanMoment() {
         overflow: "hidden",
       }}
     >
-      {/* Single soft green glow — low in frame */}
-      <div
-        aria-hidden="true"
+      <GlowOrbs scrollYProgress={scrollYProgress} />
+
+      {/* Animated horizontal rule before text */}
+      <motion.div
+        initial={{ scaleX: 0, opacity: 0 }}
+        whileInView={{ scaleX: 1, opacity: 1 }}
+        viewport={{ once: true, margin: "-10%" }}
+        transition={{ duration: 1.0 }}
         style={{
-          position: "absolute",
-          bottom: "8%",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "320px",
-          height: "120px",
-          borderRadius: "50%",
-          background: "radial-gradient(ellipse at center, rgba(74,182,120,0.18) 0%, transparent 70%)",
-          filter: "blur(30px)",
-          pointerEvents: "none",
+          width: 64,
+          height: 1,
+          background: "linear-gradient(90deg, transparent, #4AB678, #78FFB4, transparent)",
+          marginBottom: "3rem",
+          transformOrigin: "left",
+          zIndex: 1,
         }}
       />
 
@@ -41,7 +102,7 @@ export default function HumanMoment() {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ duration: 0.5 }}
-        style={{ textAlign: "center", maxWidth: 700, zIndex: 1 }}
+        style={{ textAlign: "center", maxWidth: 720, zIndex: 1 }}
       >
         {/* Word-by-word reveal */}
         <h2
@@ -60,7 +121,7 @@ export default function HumanMoment() {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.7, delay: i * 0.075 }}
+              transition={{ duration: 0.7, delay: i * 0.07 }}
               style={{ display: "inline-block", marginRight: "0.28em" }}
             >
               {word}
@@ -75,33 +136,50 @@ export default function HumanMoment() {
           viewport={{ once: true }}
           transition={{ duration: 1.0, delay: 0.8 }}
           style={{
-            width: 48,
+            width: 52,
             height: 1,
-            background: "#4AB678",
+            background: "linear-gradient(90deg, transparent, #4AB678, transparent)",
             margin: "0 auto 2.5rem",
             transformOrigin: "left",
           }}
         />
 
-        {/* One-line pitch */}
+        {/* Pitch */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 1.2 }}
+          transition={{ duration: 0.9, delay: 1.1 }}
           style={{
             fontSize: "clamp(1rem, 1.6vw, 1.25rem)",
             fontWeight: 300,
-            lineHeight: 1.75,
+            lineHeight: 1.8,
             color: "rgba(255,255,255,0.5)",
             letterSpacing: "0.03em",
-            maxWidth: 560,
+            maxWidth: 580,
             margin: "0 auto",
           }}
         >
           Satvian tells a Punjab farmer what to spray,
           when to spray it, and what price he'll get —
           in his own language, in seconds.
+        </motion.p>
+
+        {/* Attribution */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 1.5 }}
+          style={{
+            marginTop: "2.5rem",
+            fontSize: "0.62rem",
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            color: "rgba(74,182,120,0.45)",
+          }}
+        >
+          Real farmers · Real answers · Real time
         </motion.p>
       </motion.div>
     </section>

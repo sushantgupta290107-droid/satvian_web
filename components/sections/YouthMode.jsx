@@ -2,10 +2,52 @@
 import { motion } from "framer-motion";
 
 const BADGES = [
-  { icon: "🌱", label: "Earn XP", sub: "Learn by doing" },
-  { icon: "🛡", label: "Unlock Knowledge", sub: "Level up your farm" },
-  { icon: "🚁", label: "Simulate Decisions", sub: "Real scenarios, safe practice" },
-  { icon: "🏆", label: "Badges & Streaks", sub: "Stay consistent" },
+  {
+    label: "Earn XP",
+    sub: "Learn by doing",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <polygon points="18,4 22,14 33,14 24,21 27,32 18,25 9,32 12,21 3,14 14,14"
+          stroke="#4AB678" strokeWidth="1.5" fill="rgba(74,182,120,0.1)" strokeLinejoin="round" />
+        <circle cx="18" cy="18" r="5" stroke="#78FFB4" strokeWidth="1" fill="none" opacity="0.5" />
+      </svg>
+    ),
+  },
+  {
+    label: "Unlock Knowledge",
+    sub: "Level up your farm",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <rect x="9" y="17" width="18" height="13" rx="2.5" stroke="#4AB678" strokeWidth="1.5" fill="rgba(74,182,120,0.1)" />
+        <path d="M13 17V12C13 9.239 15.239 7 18 7C20.761 7 23 9.239 23 12V17"
+          stroke="#78FFB4" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="18" cy="23" r="2.5" fill="#4AB678" />
+        <line x1="18" y1="25.5" x2="18" y2="28" stroke="#4AB678" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    label: "Simulate Decisions",
+    sub: "Real scenarios, safe practice",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <circle cx="18" cy="18" r="13" stroke="#4AB678" strokeWidth="1.5" fill="rgba(74,182,120,0.07)" />
+        <path d="M14 12L26 18L14 24V12Z" fill="#78FFB4" opacity="0.85" />
+      </svg>
+    ),
+  },
+  {
+    label: "Badges & Streaks",
+    sub: "Stay consistent",
+    icon: (
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+        <path d="M18 4L20.5 13H30L22.5 19L25 28L18 22L11 28L13.5 19L6 13H15.5Z"
+          stroke="#4AB678" strokeWidth="1.5" fill="rgba(74,182,120,0.12)" strokeLinejoin="round" />
+        <path d="M18 9L19.6 14.5H25L20.5 17.5L22 23L18 20L14 23L15.5 17.5L11 14.5H16.4Z"
+          fill="#78FFB4" opacity="0.25" />
+      </svg>
+    ),
+  },
 ];
 
 export default function YouthMode() {
@@ -19,17 +61,43 @@ export default function YouthMode() {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        padding: "6rem 2rem",
+        padding: "7rem 2rem",
         position: "relative",
         overflow: "hidden",
       }}
     >
-      {/* Subtle top green glow */}
+      {/* Animated mesh grid background */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute", inset: 0,
+          backgroundImage: `
+            linear-gradient(rgba(74,182,120,0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(74,182,120,0.04) 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 60px",
+          animation: "mesh-scroll 8s linear infinite",
+          pointerEvents: "none",
+        }}
+      />
+
+      {/* Top edge glow line */}
       <div style={{
         position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)",
-        width: "60vw", height: "1px",
+        width: "70vw", height: "1px",
         background: "linear-gradient(90deg, transparent, #4AB678, transparent)",
-        opacity: 0.4,
+        opacity: 0.45,
+      }} />
+
+      {/* Ambient bottom glow */}
+      <div style={{
+        position: "absolute",
+        bottom: "-10%", left: "50%", transform: "translateX(-50%)",
+        width: "50vw", height: "200px",
+        borderRadius: "50%",
+        background: "radial-gradient(ellipse, rgba(74,182,120,0.1) 0%, transparent 70%)",
+        filter: "blur(40px)",
+        pointerEvents: "none",
       }} />
 
       <motion.div
@@ -37,7 +105,7 @@ export default function YouthMode() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.9 }}
-        style={{ textAlign: "center", marginBottom: "4rem" }}
+        style={{ textAlign: "center", marginBottom: "4.5rem", zIndex: 1 }}
       >
         <span className="section-pill">Youth Mode</span>
         <h2 className="text-headline" style={{ marginBottom: "1rem" }}>
@@ -50,39 +118,36 @@ export default function YouthMode() {
         </p>
       </motion.div>
 
-      {/* Floating badges grid */}
-      <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", justifyContent: "center", maxWidth: 800 }}>
+      {/* Badge grid */}
+      <div style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))",
+        gap: "1.5rem",
+        maxWidth: 880,
+        width: "100%",
+        zIndex: 1,
+      }}>
         {BADGES.map((b, i) => (
           <motion.div
             key={b.label}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 32 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: i * 0.12 }}
-            animate={{ y: [0, -10, 0] }}
-            // Note: can't use both whileInView and animate without conditional — animate runs independently
+            transition={{ duration: 0.7, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="youth-badge"
             style={{
-              width: 170,
-              animation: `float-badge ${2.8 + i * 0.4}s ease-in-out infinite`,
-              animationDelay: `${i * 0.3}s`,
+              animation: `float-badge ${2.8 + i * 0.45}s ease-in-out infinite`,
+              animationDelay: `${i * 0.35}s`,
             }}
           >
-            <span style={{ fontSize: "2.2rem" }}>{b.icon}</span>
+            <div style={{ opacity: 0.95 }}>{b.icon}</div>
             <div style={{ textAlign: "center" }}>
-              <p style={{ color: "#fff", fontWeight: 600, fontSize: "0.9rem", marginBottom: "0.25rem" }}>{b.label}</p>
-              <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem" }}>{b.sub}</p>
+              <p style={{ color: "#fff", fontWeight: 600, fontSize: "0.9rem", marginBottom: "0.3rem" }}>{b.label}</p>
+              <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.74rem", lineHeight: 1.5 }}>{b.sub}</p>
             </div>
           </motion.div>
         ))}
       </div>
-
-      <style>{`
-        @keyframes float-badge {
-          0%,100% { transform: translateY(0); }
-          50%      { transform: translateY(-12px); }
-        }
-      `}</style>
     </section>
   );
 }

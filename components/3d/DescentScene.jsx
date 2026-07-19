@@ -5,16 +5,16 @@ import * as THREE from "three";
 import { motion } from "framer-motion";
 import { DESCENT_COPY } from "@/lib/constants";
 
-/* ── Wireframe Globe ── */
+/* ── Wireframe Globe — lean geometry ── */
 function Globe({ scrollProgress }) {
   const groupRef = useRef();
 
   const geo = useMemo(() => {
     const verts = [];
-    const R = 2.2, segs = 60;
+    const R = 2.2, segs = 40;   // was 60
 
-    // Latitude lines
-    for (let lat = -80; lat <= 80; lat += 12) {
+    // Latitude lines — fewer
+    for (let lat = -75; lat <= 75; lat += 15) {
       const y = R * Math.sin((lat * Math.PI) / 180);
       const r = R * Math.cos((lat * Math.PI) / 180);
       for (let i = 1; i <= segs; i++) {
@@ -24,8 +24,8 @@ function Globe({ scrollProgress }) {
         verts.push(r * Math.cos(a1), y, r * Math.sin(a1));
       }
     }
-    // Longitude lines
-    for (let lon = 0; lon < 360; lon += 18) {
+    // Longitude lines — fewer
+    for (let lon = 0; lon < 360; lon += 24) {  // was 18
       const a = (lon * Math.PI) / 180;
       for (let i = 1; i <= segs; i++) {
         const lat0 = ((i - 1) / segs) * Math.PI - Math.PI / 2;
@@ -62,9 +62,9 @@ function Globe({ scrollProgress }) {
   );
 }
 
-/* ── Atmosphere streaks ── */
+/* ── Atmosphere streaks — reduced from 280 → 120 ── */
 function AtmoParticles({ scrollProgress }) {
-  const count = 280;
+  const count = 120;   // was 280
   const ref = useRef();
   const vels = useRef(null);
   const pts = useRef(null);
@@ -117,8 +117,8 @@ export default function DescentScene({ scrollProgress }) {
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       <Canvas
         camera={{ position: [0, 2, 5.5], fov: 65 }}
-        dpr={[1, 1.25]}
-        gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+        dpr={1}              /* fixed 1× */
+        gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false }}
         style={{ background: "#000" }}
       >
         <Globe scrollProgress={scrollProgress} />

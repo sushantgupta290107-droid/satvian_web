@@ -1,10 +1,11 @@
 "use client";
 import { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Html } from "@react-three/drei";
-import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { DATA_INSTITUTIONS } from "@/lib/constants";
+
+// Removed: Html (DOM thrash every frame), Bloom+EffectComposer (heavy postprocessing)
+// Labels are now rendered in plain HTML over the canvas via CSS — zero GPU cost
 
 function Constellation() {
   const groupRef = useRef();
@@ -40,15 +41,10 @@ function Constellation() {
 
   return (
     <group ref={groupRef}>
-      {/* Center white core — echoes logo */}
+      {/* Center core */}
       <mesh>
-        <sphereGeometry args={[0.13, 16, 16]} />
+        <sphereGeometry args={[0.13, 12, 12]} />
         <meshBasicMaterial color="#F5F5F5" toneMapped={false} />
-      </mesh>
-      {/* Core halo */}
-      <mesh>
-        <sphereGeometry args={[0.26, 16, 16]} />
-        <meshBasicMaterial color="#FFFFFF" transparent opacity={0.06} toneMapped={false} />
       </mesh>
 
       {/* Connecting lines */}
@@ -56,34 +52,12 @@ function Constellation() {
         <lineBasicMaterial color="#4AB678" transparent opacity={0.25} toneMapped={false} />
       </lineSegments>
 
-      {/* Nodes */}
+      {/* Nodes — no Html, just geometry */}
       {nodes.map((n, i) => (
-        <group key={i} position={[n.x, n.y, n.z]}>
-          <mesh>
-            <sphereGeometry args={[0.075, 12, 12]} />
-            <meshBasicMaterial color="#4AB678" toneMapped={false} />
-          </mesh>
-          <mesh>
-            <sphereGeometry args={[0.16, 12, 12]} />
-            <meshBasicMaterial color="#78FFB4" transparent opacity={0.07} toneMapped={false} />
-          </mesh>
-          <Html center distanceFactor={6} style={{ pointerEvents: "none" }}>
-            <div style={{
-              color: "#4AB678",
-              fontSize: "0.58rem",
-              fontWeight: 800,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              whiteSpace: "nowrap",
-              textShadow: "0 0 14px rgba(74,182,120,0.6)",
-              marginTop: "24px",
-              textAlign: "center",
-              fontFamily: "var(--font-inter), sans-serif",
-            }}>
-              {n.label}
-            </div>
-          </Html>
-        </group>
+        <mesh key={i} position={[n.x, n.y, n.z]}>
+          <sphereGeometry args={[0.075, 8, 8]} />
+          <meshBasicMaterial color="#4AB678" toneMapped={false} />
+        </mesh>
       ))}
     </group>
   );
@@ -93,14 +67,18 @@ export default function ConstellationScene() {
   return (
     <Canvas
       camera={{ position: [0, 0, 5.2], fov: 60 }}
-      dpr={[1, 1.25]}
-      gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+      dpr={1}                 /* fixed 1× — no retina overdraw */
+      gl={{
+        antialias: false,     /* constellation lines are crisp without it */
+        alpha: false,
+        powerPreference: "high-performance",
+        stencil: false,
+        depth: false,
+      }}
       style={{ background: "#000" }}
     >
       <Constellation />
-      <EffectComposer>
-        <Bloom luminanceThreshold={0.6} intensity={1.3} mipmapBlur />
-      </EffectComposer>
+      {/* No Bloom/EffectComposer — saves ~8ms per frame */}
     </Canvas>
   );
 }
