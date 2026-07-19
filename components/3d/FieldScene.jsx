@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
+import CanvasInView from "@/components/ui/CanvasInView";
 import * as THREE from "three";
 
 /* ── Wind vertex shader for wheat ── */
@@ -159,11 +160,11 @@ function PhoneSilhouette() {
 /* ── Exported Field Scene — performance-tuned ── */
 export default function FieldScene({ showPhone = false, ndviRef = null, wireframe = true }) {
   return (
-    <Canvas
+    <CanvasInView
       camera={{ position: [0, 3.0, 4.5], fov: 55 }}
-      dpr={1}                   /* fixed 1× — no retina overdraw */
+      dpr={1}
       gl={{
-        antialias: false,       /* off — the wireframe looks fine without */
+        antialias: false,
         alpha: false,
         powerPreference: "high-performance",
         stencil: false,
@@ -174,6 +175,6 @@ export default function FieldScene({ showPhone = false, ndviRef = null, wirefram
       <fog attach="fog" args={["#000", 7, 14]} />
       <WheatGrid ndviRef={ndviRef} wireframe={wireframe} />
       {showPhone && <PhoneSilhouette />}
-    </Canvas>
+    </CanvasInView>
   );
 }

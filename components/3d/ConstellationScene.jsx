@@ -1,14 +1,37 @@
 "use client";
 import { useRef, useMemo } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
+import CanvasInView from "@/components/ui/CanvasInView";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import * as THREE from "three";
 import { DATA_INSTITUTIONS } from "@/lib/constants";
 
-// Removed: Html (DOM thrash every frame), Bloom+EffectComposer (heavy postprocessing)
-// Labels are now rendered in plain HTML over the canvas via CSS — zero GPU cost
+/* ── Twinkling node shader ── */
+const nodeVert = `
+  attribute float aPhase;
+  attribute float aSpeed;
+  uniform float uTime;
+  varying float vPulse;
+  void main() {
+    vPulse = 0.5 + 0.5 * sin(uTime * aSpeed + aPhase);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = (3.0 + vPulse * 4.0) * (300.0 / -(modelViewMatrix * vec4(position,1.0)).z);
+  }
+`;
+const nodeFrag = `
+  varying float vPulse;
+  void main() {
+    float d = distance(gl_PointCoord, vec2(0.5));
+    if (d > 0.5) discard;
+    float g = (1.0 - d * 2.0);
+    gl_FragColor = vec4(0.29, 0.71, 0.47, g * vPulse);
+  }
+`;
 
 function Constellation() {
   const groupRef = useRef();
+  const matRef   = useRef();
+  const uniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
 
   const nodes = useMemo(() => DATA_INSTITUTIONS.map((label, i) => {
     const angle = (i / DATA_INSTITUTIONS.length) * Math.PI * 2 - Math.PI / 2;
@@ -17,7 +40,7 @@ function Constellation() {
       label,
       x: r * Math.cos(angle),
       y: r * Math.sin(angle) * 0.42,
-      z: (Math.random() - 0.5) * 0.3,
+      z: (Math.random() - 0.5) * 0.35,
     };
   }), []);
 
@@ -33,52 +56,74 @@ function Constellation() {
     return g;
   }, [nodes]);
 
+  /* Per-node point geometry for pulsing */
+  const { nodePositions, nodePhases, nodeSpeeds } = useMemo(() => {
+    const pos = new Float32Array(nodes.length * 3);
+    const ph  = new Float32Array(nodes.length);
+    const sp  = new Float32Array(nodes.length);
+    nodes.forEach((n, i) => {
+      pos[i*3] = n.x; pos[i*3+1] = n.y; pos[i*3+2] = n.z;
+      ph[i]  = Math.random() * Math.PI * 2;
+      sp[i]  = 0.8 + Math.random() * 1.2;
+    });
+    return { nodePositions: pos, nodePhases: ph, nodeSpeeds: sp };
+  }, [nodes]);
+
   useFrame(({ clock }) => {
     if (!groupRef.current) return;
-    groupRef.current.rotation.y = clock.elapsedTime * 0.09;
-    groupRef.current.rotation.x = Math.sin(clock.elapsedTime * 0.055) * 0.1;
+    groupRef.current.rotation.y = clock.elapsedTime * 0.08;
+    groupRef.current.rotation.x = Math.sin(clock.elapsedTime * 0.05) * 0.12;
+    if (matRef.current) matRef.current.uniforms.uTime.value = clock.elapsedTime;
   });
 
   return (
     <group ref={groupRef}>
-      {/* Center core */}
+      {/* White core */}
       <mesh>
         <sphereGeometry args={[0.13, 12, 12]} />
         <meshBasicMaterial color="#F5F5F5" toneMapped={false} />
       </mesh>
+      {/* Core halo */}
+      <mesh>
+        <sphereGeometry args={[0.28, 12, 12]} />
+        <meshBasicMaterial color="#78FFB4" transparent opacity={0.08} toneMapped={false} />
+      </mesh>
 
-      {/* Connecting lines */}
+      {/* Connection lines */}
       <lineSegments geometry={lineGeo}>
-        <lineBasicMaterial color="#4AB678" transparent opacity={0.25} toneMapped={false} />
+        <lineBasicMaterial color="#4AB678" transparent opacity={0.22} toneMapped={false} />
       </lineSegments>
 
-      {/* Nodes — no Html, just geometry */}
-      {nodes.map((n, i) => (
-        <mesh key={i} position={[n.x, n.y, n.z]}>
-          <sphereGeometry args={[0.075, 8, 8]} />
-          <meshBasicMaterial color="#4AB678" toneMapped={false} />
-        </mesh>
-      ))}
+      {/* Pulsing node points */}
+      <points>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[nodePositions, 3]} />
+          <bufferAttribute attach="attributes-aPhase"   args={[nodePhases, 1]}    />
+          <bufferAttribute attach="attributes-aSpeed"   args={[nodeSpeeds, 1]}    />
+        </bufferGeometry>
+        <shaderMaterial
+          ref={matRef}
+          vertexShader={nodeVert}
+          fragmentShader={nodeFrag}
+          uniforms={uniforms}
+          transparent
+          depthWrite={false}
+          toneMapped={false}
+        />
+      </points>
     </group>
   );
 }
 
 export default function ConstellationScene() {
   return (
-    <Canvas
+    <CanvasInView
       camera={{ position: [0, 0, 5.2], fov: 60 }}
-      dpr={1}                 /* fixed 1× — no retina overdraw */
-      gl={{
-        antialias: false,     /* constellation lines are crisp without it */
-        alpha: false,
-        powerPreference: "high-performance",
-        stencil: false,
-        depth: false,
-      }}
+      dpr={1}
+      gl={{ antialias: false, alpha: false, powerPreference: "high-performance", stencil: false, depth: false }}
       style={{ background: "#000" }}
     >
       <Constellation />
-      {/* No Bloom/EffectComposer — saves ~8ms per frame */}
-    </Canvas>
+    </CanvasInView>
   );
 }

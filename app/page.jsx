@@ -15,6 +15,7 @@ import Testimonials  from "@/components/sections/Testimonials";
 // Heavy / 3D sections — lazy loaded
 const Loader         = dynamic(() => import("@/components/ui/Loader"),               { ssr: false });
 const StickyNav      = dynamic(() => import("@/components/ui/StickyNav"),            { ssr: false });
+const ScrollProgress = dynamic(() => import("@/components/ui/ScrollProgress"),       { ssr: false });
 const LenisProvider  = dynamic(() => import("@/components/providers/LenisProvider"), { ssr: false });
 const Hero           = dynamic(() => import("@/components/sections/Hero"),           { ssr: false });
 const Descent        = dynamic(() => import("@/components/sections/Descent"),        { ssr: false });
@@ -33,6 +34,9 @@ export default function Home() {
 
       {/* Film grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
+
+      {/* Scroll progress line */}
+      <ScrollProgress />
 
       {/* Sticky navigation */}
       <StickyNav />
