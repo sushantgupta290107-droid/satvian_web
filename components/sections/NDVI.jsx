@@ -31,7 +31,7 @@ export default function NDVISection() {
       id="ndvi"
       style={{ position: "relative", height: "200vh" }}
     >
-      <div style={{ position: "sticky", top: 0, height: "100vh", overflow: "hidden" }}>
+      <div style={{ position: "sticky", top: 0, height: "100vh", width: "100%", touchAction: "pan-y" }}>
         <FieldScene ndviRef={ndviRef} wireframe={false} />
 
         {/* Text overlay */}

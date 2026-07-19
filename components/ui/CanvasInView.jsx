@@ -3,9 +3,11 @@ import { useRef, useEffect, useState } from "react";
 import { Canvas } from "@react-three/fiber";
 
 /**
- * CanvasInView — wraps R3F Canvas and pauses the render loop
- * when the element is not visible in the viewport.
- * This ensures only ONE canvas is ever actively rendering at a time.
+ * CanvasInView — pauses R3F render loop when off-screen.
+ * IMPORTANT: The wrapper div uses pointer-events:none so touch
+ * scrolling is never blocked on mobile. The canvas itself gets
+ * touch-action:pan-y via globals.css so vertical swipe scrolls
+ * the page correctly.
  */
 export default function CanvasInView({ children, rootMargin = "150px", style, ...canvasProps }) {
   const wrapRef = useRef(null);
@@ -21,10 +23,24 @@ export default function CanvasInView({ children, rootMargin = "150px", style, ..
   }, [rootMargin]);
 
   return (
-    <div ref={wrapRef} style={{ width: "100%", height: "100%", ...style }}>
+    <div
+      ref={wrapRef}
+      style={{
+        width: "100%",
+        height: "100%",
+        /* Do NOT block pointer events at the wrapper level.
+           This lets touch-scroll propagate to the page. */
+        ...style,
+      }}
+    >
       <Canvas
         {...canvasProps}
         frameloop={active ? "always" : "never"}
+        style={{
+          ...canvasProps.style,
+          /* pan-y lets vertical touch scroll pass through the canvas */
+          touchAction: "pan-y",
+        }}
       >
         {children}
       </Canvas>

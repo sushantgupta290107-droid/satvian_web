@@ -536,16 +536,16 @@
   }
 }
 
-/* ── Ensure canvas containers fill properly on mobile ── */
+/* ── Canvas: allow vertical touch scrolling to pass through ── */
 canvas {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  touch-action: none;
+  /* pan-y = vertical scroll allowed, horizontal blocked = correct for full-page canvas */
+  touch-action: pan-y;
 }
 
 /* ── Prevent horizontal overflow everywhere ── */
-main, section, footer {
-  max-width: 100vw;
+body {
   overflow-x: hidden;
 }

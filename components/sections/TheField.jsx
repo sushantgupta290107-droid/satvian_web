@@ -11,7 +11,7 @@ export default function TheField() {
       id="the-field"
       style={{ position: "relative", height: "150vh" }}
     >
-      <div style={{ position: "sticky", top: 0, height: "100vh", width: "100%", overflow: "hidden" }}>
+      <div style={{ position: "sticky", top: 0, height: "100vh", width: "100%", touchAction: "pan-y" }}>
         <FieldScene showPhone wireframe />
         <div style={{
           position: "absolute", inset: 0,
