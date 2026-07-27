@@ -380,7 +380,7 @@ export default function DemoSection() {
           zIndex: 1,
         }}
       >
-        Data sourced from verified agricultural science · Real-time weather via IMD
+        Data sourced from verified agricultural science · Weather data independently certified
       </motion.p>
     </section>
   );

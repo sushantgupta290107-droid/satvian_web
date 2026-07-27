@@ -2,6 +2,9 @@
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
 
+// i18n
+import { I18nProvider } from "@/components/providers/I18nProvider";
+
 // Always-on sections (no 3D)
 import MultiAgent    from "@/components/sections/MultiAgent";
 import Language      from "@/components/sections/Language";
@@ -27,14 +30,14 @@ export default function Home() {
   const heroScrollRef = useRef(0);
 
   return (
-    <>
+    <I18nProvider>
       {/* Loader */}
       {!loaded && <Loader onDone={() => setLoaded(true)} />}
 
       {/* Film grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 
-      {/* Sticky navigation */}
+      {/* Sticky navigation (has lang toggle) */}
       <StickyNav />
 
       {/* Main page — smooth scroll wrapper */}
@@ -50,7 +53,7 @@ export default function Home() {
           {/* S3 — The Field: wheat wireframe */}
           <TheField />
 
-          {/* S4 — How It Works: 3-step explainer */}
+          {/* S4 — How It Works: horizontal 3-step */}
           <HowItWorks />
 
           {/* S5 — How Satvian Thinks: 5 agent cards */}
@@ -82,6 +85,6 @@ export default function Home() {
 
         </main>
       </LenisProvider>
-    </>
+    </I18nProvider>
   );
 }

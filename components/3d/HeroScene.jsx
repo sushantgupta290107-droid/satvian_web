@@ -4,7 +4,6 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom } from "@react-three/postprocessing";
 import CanvasInView from "@/components/ui/CanvasInView";
 import * as THREE from "three";
-import { motion, AnimatePresence } from "framer-motion";
 
 /* ══════════════════════════════════════════
    PLANET — sin-based shader (NO noise/hash)
@@ -251,7 +250,7 @@ function Scene({ scrollRef, onScrollThrough }) {
   );
 }
 
-export default function HeroScene({ scrollRef, onScrollThrough, showText }) {
+export default function HeroScene({ scrollRef, onScrollThrough }) {
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       <CanvasInView
@@ -263,133 +262,6 @@ export default function HeroScene({ scrollRef, onScrollThrough, showText }) {
       >
         <Scene scrollRef={scrollRef} onScrollThrough={onScrollThrough} />
       </CanvasInView>
-
-      {/* Hero overlay */}
-      <AnimatePresence>
-        {showText && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1.4, delay: 0.5 }}
-            style={{
-              position: "absolute", inset: 0,
-              display: "flex", flexDirection: "column",
-              alignItems: "center", justifyContent: "center",
-              pointerEvents: "none", userSelect: "none",
-            }}
-          >
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.0, duration: 1.2 }}
-              style={{
-                color: "#4AB678", fontSize: "0.75rem", fontWeight: 600,
-                letterSpacing: "0.28em", textTransform: "uppercase",
-                marginBottom: "1.8rem",
-                fontFamily: "var(--font-gurmukhi), var(--font-inter), sans-serif",
-              }}
-            >
-              ਸੱਚ · SAT · सत
-            </motion.p>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.3, duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="text-headline"
-              style={{ textAlign: "center", padding: "0 1.5rem", marginBottom: "1.4rem" }}
-            >
-              Real knowledge<br />
-              <span style={{ color: "#4AB678" }}>for the land</span><br />
-              that feeds us.
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.7, duration: 1.0 }}
-              style={{
-                color: "rgba(255,255,255,0.48)",
-                fontSize: "clamp(0.9rem,1.5vw,1.1rem)",
-                fontWeight: 300, letterSpacing: "0.04em", lineHeight: 1.75,
-                textAlign: "center", maxWidth: 480, padding: "0 2rem", marginBottom: "2.5rem",
-              }}
-            >
-              Punjab's AI farming advisor on WhatsApp —<br />
-              crop health, mandi prices &amp; weather in{" "}
-              <em style={{ color: "#78FFB4", fontStyle: "normal" }}>your language</em>.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 2.5 }}
-              style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}
-            >
-              <span style={{ color: "rgba(255,255,255,0.28)", fontSize: "0.6rem", letterSpacing: "0.22em", textTransform: "uppercase" }}>
-                scroll to enter
-              </span>
-              <div className="scroll-indicator">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                  <path d="M4 7L9 12L14 7" stroke="#4AB678" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Bottom bar */}
-      {showText && (
-        <motion.div
-          className="hero-bottom-bar"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.0, duration: 1.0 }}
-          style={{
-            position: "absolute", bottom: 0, left: 0, right: 0,
-            padding: "1.5rem clamp(1.2rem,5vw,4rem)",
-            display: "flex", alignItems: "flex-end",
-            justifyContent: "space-between",
-            pointerEvents: "auto", flexWrap: "wrap", gap: "1rem",
-          }}
-        >
-          <div>
-            <p style={{ color: "rgba(255,255,255,0.28)", fontSize: "0.62rem", letterSpacing: "0.16em", textTransform: "uppercase", marginBottom: "0.6rem" }}>
-              AI agricultural advisor
-            </p>
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-              {["WhatsApp", "Punjabi · Hindi", "Govt-certified", "< 3s"].map(t => (
-                <span key={t} style={{
-                  fontSize: "0.6rem", fontWeight: 700, letterSpacing: "0.1em",
-                  textTransform: "uppercase", color: "rgba(74,182,120,0.65)",
-                  border: "1px solid rgba(74,182,120,0.2)", borderRadius: "100px",
-                  padding: "0.2rem 0.65rem", background: "rgba(74,182,120,0.04)",
-                }}>
-                  {t}
-                </span>
-              ))}
-            </div>
-          </div>
-          <a
-            href="#demo"
-            style={{
-              display: "inline-flex", alignItems: "center", gap: "0.5rem",
-              padding: "0.75rem 1.8rem",
-              background: "linear-gradient(135deg,#4AB678,#78FFB4)",
-              color: "#000", fontWeight: 700, fontSize: "0.78rem",
-              letterSpacing: "0.1em", textTransform: "uppercase",
-              borderRadius: "6px", textDecoration: "none",
-              boxShadow: "0 0 32px rgba(74,182,120,0.4)",
-            }}
-          >
-            See it in action
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M3 7H11M8 4L11 7L8 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </a>
-        </motion.div>
-      )}
     </div>
   );
 }

@@ -20,11 +20,19 @@ export const metadata = {
   description:
     "Satvian gives Punjab farmers satellite-backed crop health, live mandi prices, weather-aware spray timing, and govt scheme guidance — in Punjabi, Hindi, and English.",
   keywords: ["satvian", "agriculture AI", "Punjab farmers", "NDVI", "mandi prices", "kisan app"],
+  icons: {
+    icon: [
+      { url: "/satvian-logo-v6.jpg", type: "image/jpeg" },
+    ],
+    apple: "/satvian-logo-v6.jpg",
+    shortcut: "/satvian-logo-v6.jpg",
+  },
   openGraph: {
     title: "Satvian — ਸੱਚ · SAT · सत",
     description: "Real knowledge for the land that feeds us.",
     siteName: "Satvian",
     type: "website",
+    images: [{ url: "/satvian-logo-v6.jpg" }],
   },
 };
 
@@ -34,6 +42,10 @@ export default function RootLayout({ children }) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
+        {/* Explicit favicon link for maximum browser compatibility */}
+        <link rel="icon" href="/satvian-logo-v6.jpg" type="image/jpeg" />
+        <link rel="apple-touch-icon" href="/satvian-logo-v6.jpg" />
+        <link rel="shortcut icon" href="/satvian-logo-v6.jpg" />
       </head>
       <body style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
         {children}

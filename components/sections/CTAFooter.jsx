@@ -1,12 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { WHATSAPP_LINK, PLAY_STORE_LINK, SITE_URL } from "@/lib/constants";
-
-const STATS = [
-  { num: "13,000+", label: "Data Points" },
-  { num: "3",       label: "Languages" },
-  { num: "< 3s",    label: "Response Time" },
-];
+import { useI18n } from "@/components/providers/I18nProvider";
 
 const SOCIALS = [
   {
@@ -42,6 +37,14 @@ const SOCIALS = [
 ];
 
 export default function CTAFooter() {
+  const { t } = useI18n();
+
+  const STATS = [
+    { num: "13,000+", label: t("cta.stat.dp") },
+    { num: "3",       label: t("cta.stat.lang") },
+    { num: "< 3s",    label: t("cta.stat.res") },
+  ];
+
   return (
     <footer
       id="cta-footer"
@@ -89,10 +92,17 @@ export default function CTAFooter() {
         transition={{ duration: 0.8 }}
         style={{ textAlign: "center", marginBottom: "2.5rem" }}
       >
-        <img
+        <motion.img
           src="/satvian-logo-v6.jpg"
           alt="Satvian"
-          style={{ width: 72, height: 72, borderRadius: "50%", objectFit: "cover", margin: "0 auto 1.2rem", display: "block", boxShadow: "0 0 30px rgba(74,182,120,0.25)" }}
+          whileHover={{ scale: 1.08 }}
+          transition={{ type: "spring", stiffness: 300, damping: 20 }}
+          style={{
+            width: 88, height: 88, borderRadius: "50%",
+            objectFit: "cover", margin: "0 auto 1.2rem", display: "block",
+            border: "1.5px solid rgba(74,182,120,0.45)",
+            boxShadow: "0 0 0 6px rgba(74,182,120,0.06), 0 0 40px rgba(74,182,120,0.3)",
+          }}
         />
         <p style={{ color: "#4AB678", fontSize: "0.68rem", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase" }}>
           ਸੱਚ · SAT · सत
@@ -139,8 +149,8 @@ export default function CTAFooter() {
           color: "#fff",
         }}
       >
-        Real knowledge.<br />
-        <span style={{ color: "#4AB678" }}>Real results.</span>
+        {t("cta.h2.line1")}<br />
+        <span style={{ color: "#4AB678" }}>{t("cta.h2.line2")}</span>
       </motion.h2>
 
       <motion.p
@@ -153,13 +163,11 @@ export default function CTAFooter() {
           color: "rgba(255,255,255,0.4)",
           fontSize: "0.9rem",
           letterSpacing: "0.04em",
-          marginBottom: "3rem",
           maxWidth: 480,
           margin: "0 auto 3rem",
         }}
       >
-        Satellite intelligence. Certified data. Your language.<br />
-        Built for the land that feeds us.
+        {t("cta.sub")}
       </motion.p>
 
       {/* CTA Buttons */}
