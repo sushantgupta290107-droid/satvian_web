@@ -290,7 +290,7 @@ export default function DemoSection() {
             <p style={{ color: "#fff", fontWeight: 600, fontSize: "0.88rem", marginBottom: "0.15rem" }}>Satvian AI</p>
             <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
               <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#4AB678", boxShadow: "0 0 8px #4AB678" }} />
-              <span style={{ color: "#4AB678", fontSize: "0.65rem", letterSpacing: "0.1em" }}>online • PAU-certified</span>
+              <span style={{ color: "#4AB678", fontSize: "0.65rem", letterSpacing: "0.1em" }}>online • certified data</span>
             </div>
           </div>
           <div style={{ display: "flex", gap: "0.6rem" }}>
@@ -380,7 +380,7 @@ export default function DemoSection() {
           zIndex: 1,
         }}
       >
-        Data sourced from PAU · ICAR · NIPHM · Real-time weather via IMD
+        Data sourced from verified agricultural science · Real-time weather via IMD
       </motion.p>
     </section>
   );

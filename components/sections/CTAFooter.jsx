@@ -4,7 +4,6 @@ import { WHATSAPP_LINK, PLAY_STORE_LINK, SITE_URL } from "@/lib/constants";
 
 const STATS = [
   { num: "13,000+", label: "Data Points" },
-  { num: "7",       label: "Institutions" },
   { num: "3",       label: "Languages" },
   { num: "< 3s",    label: "Response Time" },
 ];
@@ -240,7 +239,7 @@ export default function CTAFooter() {
         letterSpacing: "0.1em",
         textTransform: "uppercase",
       }}>
-        PAU-certified · Built in Punjab, for Punjab · © {new Date().getFullYear()} Satvian
+        Built in Punjab, for Punjab · © {new Date().getFullYear()} Satvian
       </p>
     </footer>
   );

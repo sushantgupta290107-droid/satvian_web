@@ -143,23 +143,10 @@ export default function DataFoundation() {
               certified data points
             </p>
 
-            <p style={{
-              color: "rgba(74,182,120,0.5)",
-              fontSize: "0.62rem",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              marginBottom: "1.2rem",
-            }}>
-              Verified by 7 leading Indian institutions
-            </p>
-
-            <h2 className="text-headline" style={{ marginBottom: "1rem", fontSize: "clamp(1.6rem,3.5vw,3rem)" }}>
+            <h2 className="text-headline" style={{ marginTop: "1.2rem", marginBottom: "1rem", fontSize: "clamp(1.6rem,3.5vw,3rem)" }}>
               Not the internet.<br />
               <span style={{ color: "#4AB678" }}>Verified agricultural science.</span>
             </h2>
-            <p className="text-body" style={{ color: "rgba(255,255,255,0.4)", textAlign: "center", margin: "0 auto" }}>
-              PAU · ICAR · NIPHM · HAU · CSSRI · TNAU · GADVASU
-            </p>
           </motion.div>
         </div>
       </div>

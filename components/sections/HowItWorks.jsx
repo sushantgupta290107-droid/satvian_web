@@ -52,7 +52,7 @@ const STEPS = [
       </svg>
     ),
     title: "Answer in your language",
-    sub: "In under 3 seconds. Backed by PAU-certified data — not Google, not guesses.",
+    sub: "In under 3 seconds. Backed by verified agricultural science — not Google, not guesses.",
     accent: "#78FFB4",
   },
 ];
