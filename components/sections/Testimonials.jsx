@@ -39,8 +39,8 @@ const TESTIMONIALS = [
     crop: "Sunflower",
   },
   {
-    quote: "ਸਾਡੇ ਪਿੰਡ ਵਿੱਚ ਸਾਰੇ ਇਸਤੇਮਾਲ ਕਰਦੇ ਹਨ। ਵੱਡੇ-ਬੁੱਢੇ ਵੀ WhatsApp ਤੇ।",
-    en: "Everyone in our village uses it now. Even the elders on WhatsApp.",
+    quote: "ਸਾਡੇ ਪਿੰਡ ਵਿੱਚ ਸਾਰੇ ਇਸਤੇਮਾਲ ਕਰਦੇ ਹਨ। ਵੱਡੇ-ਬੁੱਢੇ ਵੀ ਐਪ ਤੇ।",
+    en: "Everyone in our village uses it now. Even the elders love the app.",
     name: "Ranjit Singh",
     loc: "Barnala, Punjab",
     crop: "Sugarcane",

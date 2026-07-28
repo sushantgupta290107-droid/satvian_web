@@ -59,7 +59,7 @@ export default function Home() {
           {/* S5 — How Satvian Thinks: 5 agent cards */}
           <MultiAgent />
 
-          {/* S6 — Live Demo: WhatsApp-style chat */}
+          {/* S6 — Live Demo: AI conversation */}
           <DemoSection />
 
           {/* S7 — NDVI: satellite field health */}

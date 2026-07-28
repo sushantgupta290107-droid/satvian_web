@@ -148,7 +148,7 @@ export default function Hero({ scrollRef }) {
                   {t("hero.badge.ai")}
                 </p>
                 <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-                  {["WhatsApp", "Punjabi · Hindi", "Govt-certified", "< 3s"].map((tag) => (
+                  {["Android App", "Punjabi · Hindi", "Govt-certified", "< 3s"].map((tag) => (
                     <span key={tag} style={{
                       fontSize: "0.6rem", fontWeight: 700, letterSpacing: "0.1em",
                       textTransform: "uppercase", color: "rgba(74,182,120,0.65)",

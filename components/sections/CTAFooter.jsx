@@ -1,12 +1,12 @@
 "use client";
 import { motion } from "framer-motion";
-import { WHATSAPP_LINK, PLAY_STORE_LINK, SITE_URL } from "@/lib/constants";
+import { PLAY_STORE_LINK, SITE_URL } from "@/lib/constants";
 import { useI18n } from "@/components/providers/I18nProvider";
 
 const SOCIALS = [
   {
     label: "Instagram",
-    href: "https://instagram.com",
+    href: "https://www.instagram.com/satvianofficial/",
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" strokeWidth="1.5"/>
@@ -21,16 +21,6 @@ const SOCIALS = [
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
         <path d="M4 4L20 20M20 4L4 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    label: "WhatsApp",
-    href: WHATSAPP_LINK,
-    icon: (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2C6.477 2 2 6.477 2 12C2 13.89 2.525 15.66 3.438 17.168L2 22L6.938 20.586C8.393 21.484 10.134 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2Z"
-          stroke="currentColor" strokeWidth="1.5" fill="none"/>
       </svg>
     ),
   },
@@ -185,16 +175,10 @@ export default function CTAFooter() {
           Try Satvian
         </a>
 
-        <a href={WHATSAPP_LINK} className="btn-outline" data-hover>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M8 1C4.134 1 1 4.134 1 8C1 9.263 1.36 10.44 1.978 11.44L1 15L4.644 14.044C5.616 14.637 6.767 15 8 15C11.866 15 15 11.866 15 8C15 4.134 11.866 1 8 1Z" stroke="currentColor" strokeWidth="1.2" fill="none"/>
-          </svg>
-          WhatsApp Us
-        </a>
 
         {PLAY_STORE_LINK !== "#" && (
           <a href={PLAY_STORE_LINK} className="btn-outline" data-hover target="_blank" rel="noopener noreferrer">
-            Google Play
+            Get the App
           </a>
         )}
       </motion.div>
