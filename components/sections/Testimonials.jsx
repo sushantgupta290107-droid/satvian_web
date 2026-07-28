@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 const TESTIMONIALS = [
   {
@@ -116,6 +117,7 @@ function TestiCard({ t }) {
 }
 
 export default function Testimonials() {
+  const { t } = useI18n();
   const trackRef = useRef(null);
   const [paused, setPaused] = useState(false);
   const posRef   = useRef(0);
@@ -175,13 +177,13 @@ export default function Testimonials() {
         transition={{ duration: 0.8 }}
         style={{ textAlign: "center", padding: "0 2rem", marginBottom: "4rem" }}
       >
-        <span className="section-pill">From the field</span>
+        <span className="section-pill">{t("testi.pill")}</span>
         <h2 className="text-headline" style={{ marginBottom: "1rem" }}>
-          Real farmers.<br />
-          <span style={{ color: "#4AB678" }}>Real words.</span>
+          {t("testi.h2.line1")}<br />
+          <span style={{ color: "#4AB678" }}>{t("testi.h2.line2")}</span>
         </h2>
         <p className="text-subhead" style={{ color: "rgba(255,255,255,0.4)", margin: "0 auto", textAlign: "center" }}>
-          Unedited. In their own language.
+          {t("testi.sub")}
         </p>
       </motion.div>
 
@@ -201,8 +203,8 @@ export default function Testimonials() {
             willChange: "transform",
           }}
         >
-          {doubled.map((t, i) => (
-            <TestiCard key={i} t={t} />
+          {doubled.map((td, i) => (
+            <TestiCard key={i} t={td} />
           ))}
         </div>
       </div>
@@ -227,7 +229,7 @@ export default function Testimonials() {
           </svg>
         ))}
         <span style={{ color: "rgba(255,255,255,0.35)", fontSize: "0.75rem", marginLeft: "0.5rem", letterSpacing: "0.08em" }}>
-          4.9 / 5 across Punjab
+          {t("testi.rating")}
         </span>
       </motion.div>
     </section>

@@ -35,6 +35,13 @@ export default function CTAFooter() {
     { num: "< 3s",    label: t("cta.stat.res") },
   ];
 
+  const NAV_LINKS = [
+    { key: "cta.nav.about",   href: "#hero" },
+    { key: "cta.nav.youth",   href: "#youth-mode" },
+    { key: "cta.nav.dev",     href: "#" },
+    { key: "cta.nav.contact", href: "#" },
+  ];
+
   return (
     <footer
       id="cta-footer"
@@ -172,13 +179,12 @@ export default function CTAFooter() {
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style={{ marginRight: 4 }}>
             <path d="M8 1L15 8L8 15M1 8H15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
-          Try Satvian
+          {t("cta.btn.try")}
         </a>
-
 
         {PLAY_STORE_LINK !== "#" && (
           <a href={PLAY_STORE_LINK} className="btn-outline" data-hover target="_blank" rel="noopener noreferrer">
-            Get the App
+            {t("cta.btn.app")}
           </a>
         )}
       </motion.div>
@@ -188,14 +194,9 @@ export default function CTAFooter() {
 
       {/* Footer nav + socials */}
       <div style={{ display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap", marginBottom: "1.5rem", alignItems: "center" }}>
-        {[
-          { label: "About",         href: "#hero" },
-          { label: "Youth Mode",    href: "#youth-mode" },
-          { label: "For Developers",href: "#" },
-          { label: "Contact",       href: "#" },
-        ].map((link) => (
-          <a key={link.label} href={link.href} className="footer-link" data-hover>
-            {link.label}
+        {NAV_LINKS.map((link) => (
+          <a key={link.key} href={link.href} className="footer-link" data-hover>
+            {t(link.key)}
           </a>
         ))}
 
@@ -231,7 +232,7 @@ export default function CTAFooter() {
         letterSpacing: "0.1em",
         textTransform: "uppercase",
       }}>
-        Built in Punjab, for Punjab · © {new Date().getFullYear()} Satvian
+        {t("cta.built")} · © {new Date().getFullYear()} Satvian
       </p>
     </footer>
   );

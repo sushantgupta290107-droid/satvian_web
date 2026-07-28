@@ -1,7 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { FEATURE_CARDS, SECTION4_TITLE, SECTION4_SUBTITLE } from "@/lib/constants";
+import { FEATURE_CARDS } from "@/lib/constants";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 const CARD_ACCENTS = [
   "linear-gradient(90deg,#4AB678,#78FFB4)",  // Crop Health — green
@@ -53,7 +54,7 @@ const iconSvgs = {
   ),
 };
 
-function FeatureCard({ card, index }) {
+function FeatureCard({ card, index, t }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const onMove = (e) => {
@@ -97,7 +98,7 @@ function FeatureCard({ card, index }) {
 
       {card.comingSoon && (
         <span className="badge-coming-soon" style={{ marginBottom: "0.9rem", display: "inline-block" }}>
-          Coming Soon
+          {t("multi.coming")}
         </span>
       )}
 
@@ -105,23 +106,24 @@ function FeatureCard({ card, index }) {
         fontSize: "1.05rem", fontWeight: 600, color: "#fff",
         marginBottom: "0.55rem", letterSpacing: "0.04em",
       }}>
-        {card.title}
+        {t(`card.${card.id}.title`)}
       </h3>
       <p style={{
         fontSize: "0.88rem",
         color: index === 0 ? "#4AB678" : index === 1 ? "#78E8FF" : index === 2 ? "#FFD878" : index === 3 ? "#C878FF" : "#FF78A0",
         marginBottom: "0.9rem", fontWeight: 400, lineHeight: 1.55,
       }}>
-        {card.tagline}
+        {t(`card.${card.id}.tagline`)}
       </p>
       <p style={{ fontSize: "0.81rem", color: "rgba(255,255,255,0.45)", lineHeight: 1.75 }}>
-        {card.body}
+        {t(`card.${card.id}.body`)}
       </p>
     </motion.div>
   );
 }
 
 export default function MultiAgent() {
+  const { t } = useI18n();
   return (
     <section id="how-satvian-thinks" style={{ background: "#000", padding: "9rem 0 7rem" }}>
       {/* Section header */}
@@ -132,13 +134,13 @@ export default function MultiAgent() {
         transition={{ duration: 0.8 }}
         style={{ textAlign: "center", padding: "0 2rem", marginBottom: "5rem" }}
       >
-        <span className="section-pill">{SECTION4_TITLE}</span>
+        <span className="section-pill">{t("multi.pill")}</span>
         <h2 className="text-headline" style={{ marginBottom: "1.2rem" }}>
-          Five ways we<br />
-          <span style={{ color: "#4AB678" }}>think with you.</span>
+          {t("multi.h2.line1")}<br />
+          <span style={{ color: "#4AB678" }}>{t("multi.h2.line2")}</span>
         </h2>
         <p className="text-subhead" style={{ color: "rgba(255,255,255,0.5)", margin: "0 auto" }}>
-          {SECTION4_SUBTITLE}
+          {t("multi.sub")}
         </p>
       </motion.div>
 
@@ -152,7 +154,7 @@ export default function MultiAgent() {
         padding: "0 clamp(1.5rem, 4vw, 4rem)",
       }}>
         {FEATURE_CARDS.map((card, i) => (
-          <FeatureCard key={card.id} card={card} index={i} />
+          <FeatureCard key={card.id} card={card} index={i} t={t} />
         ))}
       </div>
     </section>

@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 const WORDS = ["ਮਾਹੂ", "माहू", "Aphids"];
 const LANG_LABELS = ["ਪੰਜਾਬੀ", "हिंदी", "English"];
@@ -68,18 +69,16 @@ function ParticleBurst({ trigger }) {
     <canvas
       ref={canvasRef}
       style={{
-        position: "absolute",
-        inset: 0,
-        width: "100%",
-        height: "100%",
-        pointerEvents: "none",
-        zIndex: 2,
+        position: "absolute", inset: 0,
+        width: "100%", height: "100%",
+        pointerEvents: "none", zIndex: 2,
       }}
     />
   );
 }
 
 export default function Language() {
+  const { t } = useI18n();
   const [display,    setDisplay]    = useState(WORDS[0]);
   const [langIdx,    setLangIdx]    = useState(0);
   const [burstKey,   setBurstKey]   = useState(0);
@@ -88,7 +87,7 @@ export default function Language() {
   const frameRef = useRef(null);
 
   useEffect(() => {
-    let t;
+    let timer;
     const cycle = () => {
       const from = WORDS[idxRef.current];
       idxRef.current = (idxRef.current + 1) % WORDS.length;
@@ -109,14 +108,14 @@ export default function Language() {
           setDisplay(to);
           setLangIdx(idxRef.current);
           setTimeout(() => setGlowActive(false), 500);
-          t = setTimeout(cycle, 1600);
+          timer = setTimeout(cycle, 1600);
         }
       };
       frameRef.current = requestAnimationFrame(anim);
     };
-    t = setTimeout(cycle, 1600);
+    timer = setTimeout(cycle, 1600);
     return () => {
-      clearTimeout(t);
+      clearTimeout(timer);
       cancelAnimationFrame(frameRef.current);
     };
   }, []);
@@ -125,29 +124,22 @@ export default function Language() {
     <section
       id="language"
       style={{
-        minHeight: "100vh",
-        background: "#000",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "6rem 2rem",
-        position: "relative",
-        overflow: "hidden",
+        minHeight: "100vh", background: "#000",
+        display: "flex", flexDirection: "column",
+        alignItems: "center", justifyContent: "center",
+        padding: "6rem 2rem", position: "relative", overflow: "hidden",
       }}
     >
       {/* Radial background glow */}
       <div style={{
         position: "absolute", inset: 0,
         background: "radial-gradient(ellipse 80% 60% at 50% 50%, rgba(30,58,40,0.38) 0%, #000 70%)",
-        pointerEvents: "none",
-        transition: "opacity 0.5s",
+        pointerEvents: "none", transition: "opacity 0.5s",
       }} />
 
-      {/* Word glow orb — pulses on morph */}
+      {/* Word glow orb */}
       <div style={{
-        position: "absolute",
-        top: "50%", left: "50%",
+        position: "absolute", top: "50%", left: "50%",
         transform: "translate(-50%,-50%)",
         width: glowActive ? 420 : 280,
         height: glowActive ? 200 : 120,
@@ -165,7 +157,7 @@ export default function Language() {
         transition={{ duration: 0.9 }}
         style={{ textAlign: "center", zIndex: 1, position: "relative" }}
       >
-        <span className="section-pill">Language</span>
+        <span className="section-pill">{t("lang.pill")}</span>
 
         {/* Morphing word */}
         <div style={{ margin: "2rem 0 0.5rem", overflow: "visible", position: "relative" }}>
@@ -192,15 +184,10 @@ export default function Language() {
               animate={{ opacity: i === langIdx ? 1 : 0, y: i === langIdx ? 0 : 6 }}
               transition={{ duration: 0.4 }}
               style={{
-                position: "absolute",
-                left: "50%",
-                transform: "translateX(-50%)",
-                fontSize: "0.65rem",
-                fontWeight: 700,
-                letterSpacing: "0.22em",
-                textTransform: "uppercase",
-                color: "rgba(74,182,120,0.7)",
-                whiteSpace: "nowrap",
+                position: "absolute", left: "50%", transform: "translateX(-50%)",
+                fontSize: "0.65rem", fontWeight: 700,
+                letterSpacing: "0.22em", textTransform: "uppercase",
+                color: "rgba(74,182,120,0.7)", whiteSpace: "nowrap",
               }}
             >
               {l}
@@ -211,12 +198,14 @@ export default function Language() {
         <div className="green-line" />
 
         <h2 className="text-headline" style={{ marginBottom: "1.2rem", maxWidth: 700, margin: "0 auto 1.2rem" }}>
-          Every farmer speaks differently.<br />
-          Every farmer deserves to be<br />
-          <span style={{ color: "#4AB678" }}>understood exactly as they are.</span>
+          {t("lang.h2.line1")}<br />
+          {t("lang.h2.line2")}<br />
+          <span style={{ color: "#4AB678" }}>{t("lang.h2.line3")}</span>
         </h2>
         <p className="text-subhead" style={{ color: "rgba(255,255,255,0.5)", textAlign: "center", margin: "1.5rem auto 0" }}>
-          Punjabi. Hindi. Hinglish.<br />All native, not translated.
+          {t("lang.sub").split("\n").map((line, i) => (
+            <span key={i}>{line}{i === 0 && <br />}</span>
+          ))}
         </p>
       </motion.div>
     </section>

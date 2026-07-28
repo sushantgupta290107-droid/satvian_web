@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { VERIFIED_DATA_POINTS } from "@/lib/constants";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 const ConstellationScene = dynamic(() => import("@/components/3d/ConstellationScene"), { ssr: false });
 
@@ -76,6 +77,7 @@ function Counter({ target, trigger }) {
 }
 
 export default function DataFoundation() {
+  const { t } = useI18n();
   const [triggered, setTriggered] = useState(false);
   const [ringProgress, setRingProgress] = useState(0);
   const ref = useRef(null);
@@ -125,7 +127,7 @@ export default function DataFoundation() {
             transition={{ duration: 0.9 }}
             style={{ textAlign: "center" }}
           >
-            <span className="section-pill">Data Foundation</span>
+            <span className="section-pill">{t("data.pill")}</span>
 
             {/* Counter with radial ring */}
             <div style={{ position: "relative", display: "inline-block", marginBottom: "0.4rem" }}>
@@ -140,12 +142,12 @@ export default function DataFoundation() {
               textTransform: "uppercase",
               marginBottom: "0.4rem",
             }}>
-              certified data points
+              {t("data.unit")}
             </p>
 
             <h2 className="text-headline" style={{ marginTop: "1.2rem", marginBottom: "1rem", fontSize: "clamp(1.6rem,3.5vw,3rem)" }}>
-              Not the internet.<br />
-              <span style={{ color: "#4AB678" }}>Verified agricultural science.</span>
+              {t("data.h2.line1")}<br />
+              <span style={{ color: "#4AB678" }}>{t("data.h2.line2")}</span>
             </h2>
           </motion.div>
         </div>

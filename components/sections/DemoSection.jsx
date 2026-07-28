@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useI18n } from "@/components/providers/I18nProvider";
 
 /* ── Conversation script ── */
 const CONVERSATION = [
@@ -170,6 +171,7 @@ function Bubble({ msg }) {
 }
 
 export default function DemoSection() {
+  const { t } = useI18n();
   const [visible,  setVisible]  = useState([]);
   const [typing,   setTyping]   = useState(false);
   const [started,  setStarted]  = useState(false);
@@ -245,13 +247,13 @@ export default function DemoSection() {
         transition={{ duration: 0.8 }}
         style={{ textAlign: "center", marginBottom: "3.5rem", zIndex: 1 }}
       >
-        <span className="section-pill">Live Demo</span>
+        <span className="section-pill">{t("demo.pill")}</span>
         <h2 className="text-headline" style={{ marginBottom: "1rem" }}>
-          See it work.<br />
-          <span style={{ color: "#4AB678" }}>In real Punjabi.</span>
+          {t("demo.h2.line1")}<br />
+          <span style={{ color: "#4AB678" }}>{t("demo.h2.line2")}</span>
         </h2>
         <p className="text-subhead" style={{ color: "rgba(255,255,255,0.45)", margin: "0 auto", textAlign: "center" }}>
-          A real conversation. A real farmer. Real answers — in seconds.
+          {t("demo.sub")}
         </p>
       </motion.div>
 
@@ -290,7 +292,7 @@ export default function DemoSection() {
             <p style={{ color: "#fff", fontWeight: 600, fontSize: "0.88rem", marginBottom: "0.15rem" }}>Satvian AI</p>
             <div style={{ display: "flex", alignItems: "center", gap: "0.4rem" }}>
               <div style={{ width: 7, height: 7, borderRadius: "50%", background: "#4AB678", boxShadow: "0 0 8px #4AB678" }} />
-              <span style={{ color: "#4AB678", fontSize: "0.65rem", letterSpacing: "0.1em" }}>online • certified data</span>
+              <span style={{ color: "#4AB678", fontSize: "0.65rem", letterSpacing: "0.1em" }}>{t("demo.online")}</span>
             </div>
           </div>
           <div style={{ display: "flex", gap: "0.6rem" }}>
@@ -349,7 +351,7 @@ export default function DemoSection() {
             display: "flex", alignItems: "center",
             padding: "0 1rem",
           }}>
-            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.82rem" }}>ਸੁਨੇਹਾ ਲਿਖੋ…</span>
+            <span style={{ color: "rgba(255,255,255,0.2)", fontSize: "0.82rem" }}>{t("demo.input")}</span>
           </div>
           <div style={{
             width: 38, height: 38, borderRadius: "50%",
@@ -380,7 +382,7 @@ export default function DemoSection() {
           zIndex: 1,
         }}
       >
-        Data sourced from verified agricultural science · Weather data independently certified
+        {t("demo.proof")}
       </motion.p>
     </section>
   );
