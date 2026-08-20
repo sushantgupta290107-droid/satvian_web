@@ -19,7 +19,20 @@ export const metadata = {
   title: "Satvian — Real Agricultural Knowledge for Punjab",
   description:
     "Satvian gives Punjab farmers satellite-backed crop health, live mandi prices, weather-aware spray timing, and govt scheme guidance — in Punjabi, Hindi, and English.",
-  keywords: ["satvian", "agriculture AI", "Punjab farmers", "NDVI", "mandi prices", "kisan app"],
+  keywords: [
+    // Core Brand Attack
+    "satvian", "satvian solutions", "satvian agriculture", "satvian in", "satvian app", "satvian tech", 
+    "satvian it solutions", "satvian software", "satvian web", "real satvian", "satvian punjab",
+    // Agritech & Solutions
+    "agriculture AI", "agritech solutions", "smart farming solutions", "farm IT solutions", 
+    "agricultural technology", "precision agriculture", "farm management software",
+    // Punjab Focus
+    "Punjab farmers", "kisan app", "kheti badi app", "punjab agriculture", "kisan suvidha", 
+    "punjab farming solutions", "smart kisan", "punjabi farmer app",
+    // Features
+    "NDVI", "mandi prices", "satellite crop monitoring", "weather-aware spray", 
+    "govt scheme guidance", "crop health satellite", "farm satellite data"
+  ],
   icons: {
     icon: [
       { url: "/satvian-logo-v6.jpg", type: "image/jpeg" },
@@ -46,6 +59,26 @@ export default function RootLayout({ children }) {
         <link rel="icon" href="/satvian-logo-v6.jpg" type="image/jpeg" />
         <link rel="apple-touch-icon" href="/satvian-logo-v6.jpg" />
         <link rel="shortcut icon" href="/satvian-logo-v6.jpg" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              "name": "Satvian",
+              "operatingSystem": "ANDROID",
+              "applicationCategory": "AgriculturalApplication",
+              "installUrl": "https://play.google.com/store/apps/details?id=com.satvian.app",
+              "url": "https://satvian.in",
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "INR"
+              },
+              "description": "Satvian gives Punjab farmers satellite-backed crop health, live mandi prices, weather-aware spray timing, and govt scheme guidance."
+            })
+          }}
+        />
       </head>
       <body style={{ fontFamily: "var(--font-inter), system-ui, sans-serif" }}>
         {children}
