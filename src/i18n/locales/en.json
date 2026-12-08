@@ -1,0 +1,15 @@
+{
+  "nav.menuClose": "Close menu",
+  "tag.pause": "Pause the language animation",
+  "tag.play": "Play the language animation",
+  "globe.pause": "Pause the globe",
+  "globe.play": "Spin the globe",
+  "f.needName": "Please write your name.",
+  "f.needContact": "Please give a phone number or an email so we can reach you.",
+  "f.badEmail": "This email does not look right.",
+  "f.badPhone": "Please write a valid phone number.",
+  "f.sending": "Sending…",
+  "f.sent": "Thank you! We will contact you soon.",
+  "f.failed": "Could not send. Please email admin@satvian.in.",
+  "f.mail": "Your email app is opening — just press send. If it does not open, write to admin@satvian.in."
+}
