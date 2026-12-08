@@ -8,8 +8,13 @@ export function initPhone({ reduced }) {
   let tiltX = 0;
   let tiltY = 0;
 
+  const narrow = matchMedia('(max-width: 860px)');
   const pose = () => {
-    if (reduced) return;
+    if (reduced || narrow.matches) {
+      phone.style.setProperty('--ry', '0deg');
+      phone.style.setProperty('--rx', '0deg');
+      return;
+    }
     const base = active % 2 ? -8 : -15;
     phone.style.setProperty('--ry', `${(base + tiltX * 10).toFixed(2)}deg`);
     phone.style.setProperty('--rx', `${(4 - tiltY * 7).toFixed(2)}deg`);
@@ -23,9 +28,9 @@ export function initPhone({ reduced }) {
     pose();
   }
 
-  const narrow = matchMedia('(max-width: 860px)');
   let io = null;
   const watch = () => {
+    pose();
     io?.disconnect();
     io = new IntersectionObserver(
       (entries) => {

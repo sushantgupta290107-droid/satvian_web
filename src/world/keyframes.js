@@ -58,12 +58,12 @@ export function makeKeyframes({ home, village, portrait }) {
   const V = village;
   const side = portrait ? 0 : 1; // on wide screens text sits on the left, so frame subjects to the right
 
-  const todayCam = [H.x + 150, 170, H.z + 215];
-  const todayLook = lookRightOf(todayCam, [H.x, 0, H.z], 34 * side);
-  const spaceCam = [380, 1080, 380];
-  const spaceLook = lookRightOf(spaceCam, [-80, 0, -620], 380 * side);
-  const fpoCam = [V.x + 520, 520, V.z + 660];
-  const fpoLook = lookRightOf(fpoCam, [V.x - 20, 0, V.z - 60], 120 * side);
+  const todayCam = portrait ? [H.x + 185, 210, H.z + 265] : [H.x + 150, 170, H.z + 215];
+  const todayLook = lookRightOf(todayCam, [H.x, 0, H.z + (portrait ? 45 : 0)], 34 * side);
+  const spaceCam = portrait ? [430, 1220, 460] : [380, 1080, 380];
+  const spaceLook = lookRightOf(spaceCam, [-80, 0, portrait ? -460 : -620], 380 * side);
+  const fpoCam = portrait ? [V.x + 620, 620, V.z + 780] : [V.x + 520, 520, V.z + 660];
+  const fpoLook = lookRightOf(fpoCam, [V.x - 20, 0, V.z - (portrait ? 10 : 60)], 120 * side);
 
   return [
     // 0 hero — sunrise, standing in golden wheat

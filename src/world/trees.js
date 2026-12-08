@@ -192,16 +192,26 @@ export function placeTrees(budget) {
     for (let j = 0; j < nTrees; j++) push(cx + (rnd() - 0.5) * 40, cz + (rnd() - 0.5) * 40, 0.9 + rnd() * 0.5, rnd() < 0.4 ? tallKind() : 0);
   }
 
-  // Poplar rows along some field boundaries (block lines) take the rest.
+  // Poplar rows along some field boundaries (block lines) take the rest, placed from center outward.
   cap = budget;
-  for (let i = -14; i <= 14; i++) {
-    if ((pcg(i + 500) & 3) !== 0) continue;
-    const kind = (pcg(i + 900) & 3) === 0 ? 2 : 1;
-    for (let s = -2400; s < 2400; s += 6 + rnd() * 5) {
-      if (rnd() < 0.3) continue;
-      const [x, z] = toWorld(i * BLOCK + 1.5, s);
-      if (Math.abs(z - canalZ(x)) < 24) continue;
-      push(x, z, 0.8 + rnd() * 0.35, kind);
+  const cols = [0];
+  for (let d = 1; d <= 14; d++) cols.push(d, -d);
+  const spans = [
+    [-1200, 400],
+    [-2400, -1200],
+    [400, 2400],
+  ];
+  for (const [s0, s1] of spans) {
+    for (const i of cols) {
+      if (out.length >= cap) break;
+      if ((pcg(i + 500) & 3) !== 0) continue;
+      const kind = (pcg(i + 900) & 3) === 0 ? 2 : 1;
+      for (let s = s0; s < s1; s += 6 + rnd() * 5) {
+        if (rnd() < 0.3) continue;
+        const [x, z] = toWorld(i * BLOCK + 1.5, s);
+        if (Math.abs(z - canalZ(x)) < 24) continue;
+        push(x, z, 0.8 + rnd() * 0.35, kind);
+      }
     }
   }
   return out;

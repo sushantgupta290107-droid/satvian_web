@@ -77,12 +77,26 @@ export function initToday() {
     }
     hidden = false;
 
+    const box = sticky.getBoundingClientRect();
+
     if (section.classList.contains('is-strip')) {
-      items.forEach((it) => setAlpha(it, scene));
+      items.forEach((it) => {
+        setAlpha(it, scene);
+        world.project(world.homeAnchors[it.anchor], pt);
+        if (!pt.visible) {
+          it.g.style.opacity = '0';
+          return;
+        }
+        it.g.style.opacity = scene.toFixed(3);
+        const ax = pt.x - box.left;
+        const ay = pt.y - box.top;
+        for (const c of [it.halo, it.dot]) {
+          c.setAttribute('cx', ax.toFixed(1));
+          c.setAttribute('cy', ay.toFixed(1));
+        }
+      });
       return;
     }
-
-    const box = sticky.getBoundingClientRect();
     const minY = 92;
     const maxY = box.height - 24;
     const prog = scroll.state.progress.today || 0;

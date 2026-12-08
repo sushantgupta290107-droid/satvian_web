@@ -38,7 +38,9 @@ export function detectQuality() {
   const { gpu } = probeWebGL2();
 
   if (saveData || /swiftshader|llvmpipe|software|basic render/i.test(gpu)) return 'low';
-  if (coarse || small) return cores >= 8 && memory >= 6 ? 'medium' : 'low';
+  if (coarse || small) {
+    return cores >= 6 || memory >= 6 || /apple|adreno|mali-g[6789]|immortalis/i.test(gpu) ? 'medium' : 'low';
+  }
   if (cores >= 8 && memory >= 8 && !/intel/i.test(gpu)) return 'high';
   return 'medium';
 }

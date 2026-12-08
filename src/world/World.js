@@ -15,7 +15,7 @@ import { findField, pickMemberFields, rectCenterWorld, rectCornersWorld, toP, to
 const TIERS = {
   high: { dpr: 2, wheat: 64000, trees: 2600, clouds: 16, motes: 520, aa: true, post: true, samples: 4, detail: 1 },
   medium: { dpr: 1.5, wheat: 34000, trees: 1700, clouds: 12, motes: 360, aa: true, post: true, samples: 2, detail: 1 },
-  low: { dpr: 1, wheat: 14000, trees: 900, clouds: 8, motes: 220, aa: false, post: false, samples: 0, detail: 0 },
+  low: { dpr: 1.25, wheat: 22000, trees: 1200, clouds: 10, motes: 260, aa: true, post: false, samples: 0, detail: 0 },
 };
 
 const HERO_CAM = new THREE.Vector3(0, 1.75, 34);

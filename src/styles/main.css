@@ -404,6 +404,9 @@ main,
 .nav.is-scrolled:not(.is-night) .nav-links a[aria-current='true'] {
   background: rgba(27, 106, 64, 0.1);
 }
+.nav-links .nav-drawer-cta {
+  display: none;
+}
 .nav-actions {
   display: flex;
   align-items: center;
@@ -994,11 +997,11 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
 .story-today.is-strip .todo-card {
   position: relative;
   flex: none;
-  width: min(300px, 82vw);
+  width: min(280px, 76vw);
   scroll-snap-align: center;
   transform: none !important;
 }
-.story-today.is-strip .leaders {
+.story-today.is-strip .leaders line {
   display: none;
 }
 
@@ -2377,7 +2380,10 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
   .menu-toggle {
     display: block;
   }
-  .nav-actions {
+  .nav-links .nav-drawer-cta {
+  display: none;
+}
+.nav-actions {
     margin-left: auto;
   }
   .nav-links.is-open {
@@ -2398,6 +2404,14 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
   .nav-links.is-open a {
     padding: 14px 16px;
     font-size: 18px;
+  }
+  .nav-links.is-open .nav-drawer-cta {
+    display: inline-flex;
+    justify-content: center;
+    margin-top: 6px;
+    background: var(--glow);
+    color: var(--green-950);
+    font-weight: 700;
   }
   .more-grid,
   .aud-grid,
@@ -2445,12 +2459,12 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
   }
   .hero {
     align-items: flex-end;
-    padding-bottom: 110px;
+    padding-bottom: 100px;
   }
   .hero::before {
     background:
-      linear-gradient(0deg, rgba(10, 20, 30, 0.72) 0%, rgba(10, 20, 30, 0.35) 55%, transparent 75%),
-      linear-gradient(180deg, rgba(10, 22, 40, 0.35), transparent 22%);
+      linear-gradient(0deg, rgba(10, 20, 30, 0.56) 0%, rgba(10, 20, 30, 0.24) 48%, transparent 72%),
+      linear-gradient(180deg, rgba(10, 22, 40, 0.3), transparent 22%);
   }
   .tagline {
     font-size: 15px;
@@ -2460,10 +2474,21 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
     padding-top: calc(var(--nav-h) + 12px);
   }
   .panel {
-    padding: 22px;
+    padding: 20px;
   }
-  .story-space .panel .body,
+  .story-space .panel .body {
+    display: none;
+  }
   .story-space .facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 12px;
+  }
+  .story-space .facts b {
+    font-size: 13.5px;
+    line-height: 1.2;
+  }
+  .story-space .facts span {
     display: none;
   }
   .story-space .panel {
@@ -2475,6 +2500,10 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
     bottom: 22px;
   }
   .story-today .panel .body {
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+  .story-today .panel .fine {
     display: none;
   }
   .app-grid {
@@ -2483,26 +2512,27 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
   .phone-stage {
     order: -1;
     top: var(--nav-h);
-    height: 56vh;
-    height: 56svh;
+    height: 58vh;
+    height: 58svh;
     justify-content: flex-start;
-    padding-top: 2svh;
+    padding-top: 1.5svh;
     z-index: 1;
   }
   .phone {
-    width: min(210px, 48vw, 22svh);
+    width: min(245px, 58vw, 27svh);
   }
   .phone-note {
-    display: none;
+    font-size: 12.5px;
+    padding: 3px 10px;
   }
   .steps {
     position: relative;
     z-index: 2;
-    margin-top: -24vh;
+    margin-top: -12vh;
   }
   .step {
-    min-height: 92vh;
-    min-height: 92svh;
+    min-height: 78vh;
+    min-height: 78svh;
     align-items: flex-end;
   }
   .step-card {
@@ -2584,6 +2614,13 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
   .app .section-head,
   .for .section-head {
     padding: 24px;
+  }
+  .globe-items button {
+    font-size: 13.5px;
+    padding: 5px 10px;
+  }
+  .faq-card {
+    padding: 20px;
   }
 }
 
