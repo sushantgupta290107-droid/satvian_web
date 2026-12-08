@@ -2110,6 +2110,35 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
   font-size: 16px;
   color: var(--night-muted);
 }
+.faq-block {
+  max-width: 1240px;
+  margin: 9vh auto 0;
+}
+.faq-block .h3 {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.faq-card {
+  padding: 26px 28px;
+  border-radius: var(--r);
+}
+.faq-card h4 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: #fff;
+}
+.faq-card p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--night-muted);
+}
 
 /* ───────────────────────── Pilot ───────────────────────── */
 .pilot {
@@ -2395,7 +2424,8 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
     border-left-color: transparent;
   }
   .langs-inner,
-  .pilot-inner {
+  .pilot-inner,
+  .faq-grid {
     grid-template-columns: 1fr;
   }
   .foot-inner {

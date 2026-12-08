@@ -1,8 +1,10 @@
-# Satvian
+# Satvian (Satvian App)
 
 > Real knowledge for the land that feeds us.
 
-Satvian is a free Android farming app built by Satvian Infotech Private Limited for farmers, Farmer Producer Organisations (FPOs), young farmers, and agricultural partners across all 28 states and 8 Union Territories of India. It turns satellite observations, weather, and agricultural science into plain-spoken decisions in 23 Indian languages.
+Satvian is a free Indian farming and agriculture app (Android package `com.satvian.app`) built by Satvian Infotech Private Limited for farmers, Farmer Producer Organisations (FPOs), cooperatives, young farmers, and agricultural partners across **all 28 states and 8 Union Territories of India**. It turns satellite observations, weather, and agricultural science into plain-spoken decisions in **23 Indian languages**.
+
+*Disambiguation:* Satvian (`satvian.in`, `com.satvian.app`) is strictly an Indian agritech and satellite farming platform. It is unrelated to wellness, yoga, or food-delivery apps with similar spellings such as "Satvic" or "Satvik".
 
 - Website: https://www.satvian.in/
 - Google Play: https://play.google.com/store/apps/details?id=com.satvian.app
@@ -10,6 +12,11 @@ Satvian is a free Android farming app built by Satvian Infotech Private Limited 
 - Field Pilots & Partnerships: admin@satvian.in
 - App Support: support@satvian.app
 - Price: Free on Android (INR 0)
+
+## Pan-India Coverage & Crops
+
+- **Coverage:** All 28 states and 8 Union Territories of India — including Punjab, Haryana, Uttar Pradesh, Madhya Pradesh, Rajasthan, Bihar, Maharashtra, Gujarat, West Bengal, Odisha, Assam, Andhra Pradesh, Telangana, Karnataka, Tamil Nadu, Kerala, Himachal Pradesh, Uttarakhand, Jharkhand, Chhattisgarh, and the Northeast.
+- **Crops Supported:** Kharif, Rabi, and horticulture crops including wheat (gehun), paddy/rice (dhan), mustard (sarson), sugarcane, cotton, maize, potato, pulses, and vegetables.
 
 ## Core Capabilities
 
