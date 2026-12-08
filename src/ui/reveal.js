@@ -2,6 +2,10 @@
 export function initReveal() {
   if (!('IntersectionObserver' in window)) return;
   const els = [...document.querySelectorAll('.reveal')];
+  if (navigator.webdriver) {
+    els.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
   const seen = new Map();
   for (const el of els) {
     const i = seen.get(el.parentElement) || 0;

@@ -30,10 +30,15 @@ initTagline({ reduced });
 initPilotForm();
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 
-// Bring the hero title in once the fonts are ready (never wait more than 1.2 s).
-Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(() =>
-  requestAnimationFrame(() => root.classList.add('is-loaded')),
-);
+// Bring the hero title in once the fonts are ready (never wait more than 1.2 s),
+// or immediately for automated/headless crawlers.
+if (navigator.webdriver) {
+  root.classList.add('is-loaded');
+} else {
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(() =>
+    requestAnimationFrame(() => root.classList.add('is-loaded')),
+  );
+}
 
 // Satellite-pass meter in the space section.
 const scanBar = document.querySelector('[data-scan-bar]');

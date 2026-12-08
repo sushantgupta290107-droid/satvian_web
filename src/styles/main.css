@@ -1403,6 +1403,7 @@ html.is-loaded .hero-title .line:nth-child(3) > span {
 .leafpic {
   width: 100%;
   height: 100%;
+  object-fit: cover;
 }
 .corners {
   position: absolute;

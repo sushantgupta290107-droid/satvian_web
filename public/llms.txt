@@ -1,0 +1,44 @@
+# Satvian
+
+> Real knowledge for the land that feeds us.
+
+Satvian is a free Android farming app built by Satvian Infotech Private Limited for farmers, Farmer Producer Organisations (FPOs), young farmers, and agricultural partners across all 28 states and 8 Union Territories of India. It turns satellite observations, weather, and agricultural science into plain-spoken decisions in 23 Indian languages.
+
+- Website: https://www.satvian.in/
+- Google Play: https://play.google.com/store/apps/details?id=com.satvian.app
+- Instagram: https://www.instagram.com/satvian.in/
+- Field Pilots & Partnerships: admin@satvian.in
+- App Support: support@satvian.app
+- Price: Free on Android (INR 0)
+
+## Core Capabilities
+
+- **Satellite Crop Health (10 m detail, all-weather radar):** Mark a field once and monitor Health, Water, and Nitrogen layers every week—including through monsoon clouds and fog—explained in plain words rather than complex charts.
+- **Today on Your Farm (Decision Feed):** Converts satellite, weather, and crop-stage signals into a concrete daily to-do list with the reason behind every action (for example: nearby yellow rust alerts, dry field corner irrigation priority, exact urea bags/kg for your acreage, and hourly spray windows).
+- **Sat AI (Voice & Text Assistant):** Knows your field, crop, soil card, and local weather. Farmers can speak or type questions in their own language and tap "Listen" to hear answers read aloud.
+- **Crop Doctor (Photo Diagnosis):** Point the camera at a sick leaf to identify diseases (such as yellow rust), see approved fungicide/treatment guidance scaled to your exact acreage, safety precautions, and re-scan reminders.
+- **Mandi Prices:** Today's crop prices across Indian mandis, highlighting the best nearby mandi and simple guidance on whether to sell now or wait.
+- **Weather & Spraying Windows:** Hour-by-hour spray suitability, rain and frost (pala) alerts, and multi-day field work guidance.
+- **Government Schemes:** Plain-language explanations and application guidance for PM-KISAN, crop insurance (PMFBY), Kisan Credit Card (KCC), and related schemes.
+- **Khata & Crop Passport:** Digital ledger for tracking costs, sales, and real season profit, paired with a QR-enabled Crop Passport capturing soil, seasons, and harvests.
+- **Built-in Extras:** Crop calendar (sowing to harvest), fertilizer & spray calculator (exact bags and ml), soil health card explainer, nearby disease alerts, farmer community, harvest records, one-tap farmer helplines, and **Youth Mode** (modern farming from drones to organic, step-by-step FPO formation guide, agri-business plan builder, and XP learning).
+
+## Who Satvian Serves
+
+- **Farmers:** Free all-in-one farm expert in their own language and script.
+- **FPOs & Cooperatives:** Field-level advice for every member in each member's language, coordinated input planning, mandi price tracking, and season records.
+- **Young Farmers:** Youth Mode to learn modern farming, turn ideas into agri-business plans, and form FPOs.
+- **Partners & Field Pilots:** Agri-businesses, NGOs, CSR teams, and government programmes can field-test Satvian with farmers across a district or cluster for a season.
+
+## Languages Supported (23)
+
+English, Assamese (অসমীয়া), Bengali (বাংলা), Bodo (बड़ो), Dogri (डोगरी), Gujarati (ગુજરાતી), Hindi (हिन्दी), Kannada (ಕನ್ನಡ), Kashmiri (کٲشُر), Konkani (कोंकणी), Maithili (मैथिली), Malayalam (മലയാളം), Manipuri / Meitei (ꯃꯤꯇꯩꯂꯣꯟ), Marathi (मराठी), Nepali (नेपाली), Odia (ଓଡ଼ିଆ), Punjabi (ਪੰਜਾਬੀ), Sanskrit (संस्कृतम्), Santali (ᱥᱟᱱᱛᱟᱲᱤ), Sindhi (سنڌي), Tamil (தமிழ்), Telugu (తెలుగు), and Urdu (اردو).
+
+The website supports full UI switching in English (`?lang=en`), Hindi (`?lang=hi`), and Punjabi (`?lang=pa`).
+
+## Trust & Data Principles
+
+- Grounded in agricultural research and real field observations.
+- Safe by design: approved treatments at field-accurate doses with safety steps and pre-harvest waiting periods.
+- Honest when unsure: prompts for leaf scans, experts, or helplines when uncertain.
+- Farmers keep ownership of their data; Satvian does not sell user data and deletes it on request.

@@ -64,11 +64,22 @@ const LensShader = {
  * mapping, then the lens pass. Returns null when the device should skip it.
  */
 export function createPost(renderer, scene, camera, { samples = 4 } = {}) {
+  const gl = renderer.getContext();
+  const canFloat =
+    renderer.capabilities.isWebGL2 &&
+    (renderer.extensions.has('EXT_color_buffer_half_float') || renderer.extensions.has('EXT_color_buffer_float'));
+  if (!canFloat) return null;
+
   const size = renderer.getDrawingBufferSize(new THREE.Vector2());
-  const target = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples });
+  const w = Math.max(1, size.x);
+  const h = Math.max(1, size.y);
+  const maxSamples = renderer.capabilities.maxSamples || 0;
+  const safeSamples = Math.min(samples, maxSamples);
+
+  const target = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: safeSamples });
   const composer = new EffectComposer(renderer, target);
   const render = new RenderPass(scene, camera);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.42, 0.62, 1.05);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.42, 0.62, 1.05);
   const output = new OutputPass();
   const lens = new ShaderPass(LensShader);
   composer.addPass(render);
@@ -76,14 +87,34 @@ export function createPost(renderer, scene, camera, { samples = 4 } = {}) {
   composer.addPass(output);
   composer.addPass(lens);
 
+  // Verify half-float / MSAA render targets are framebuffer-complete on this GPU before enabling post-processing.
+  const prevTarget = renderer.getRenderTarget();
+  let ok = true;
+  for (const rt of [target, composer.renderTarget2, bloom.renderTargetBright]) {
+    renderer.setRenderTarget(rt);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+      ok = false;
+      break;
+    }
+  }
+  renderer.setRenderTarget(prevTarget);
+  if (!ok) {
+    composer.dispose();
+    target.dispose();
+    bloom.dispose();
+    output.dispose();
+    lens.dispose();
+    return null;
+  }
+
   return {
     composer,
     bloom,
     lens,
     setSize(w, h, dpr) {
       composer.setPixelRatio(dpr);
-      composer.setSize(w, h);
-      lens.uniforms.uRes.value.set(w * dpr, h * dpr);
+      composer.setSize(Math.max(1, w), Math.max(1, h));
+      lens.uniforms.uRes.value.set(Math.max(1, w) * dpr, Math.max(1, h) * dpr);
     },
     /** night: 0..1, golden: 0..1 (sunrise/sunset warmth). */
     update(time, { night = 0, golden = 0, reduced = false } = {}) {
@@ -100,6 +131,9 @@ export function createPost(renderer, scene, camera, { samples = 4 } = {}) {
     dispose() {
       composer.dispose();
       target.dispose();
+      bloom.dispose();
+      output.dispose();
+      lens.dispose();
     },
   };
 }

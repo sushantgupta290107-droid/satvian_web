@@ -140,6 +140,12 @@ export class World {
     this.treeline = createTreeline();
     scene.add(this.treeline.group);
 
+    const initW = Math.max(1, this.canvas.clientWidth || window.innerWidth);
+    const initH = Math.max(1, this.canvas.clientHeight || window.innerHeight);
+    this.width = initW;
+    this.height = initH;
+    renderer.setSize(initW, initH, false);
+
     if (cfg.post) {
       try {
         this.post = createPost(renderer, scene, camera, { samples: cfg.samples });
@@ -196,8 +202,8 @@ export class World {
   }
 
   resize() {
-    const w = this.canvas.clientWidth || window.innerWidth;
-    const h = this.canvas.clientHeight || window.innerHeight;
+    const w = Math.max(1, this.canvas.clientWidth || window.innerWidth);
+    const h = Math.max(1, this.canvas.clientHeight || window.innerHeight);
     this.width = w;
     this.height = h;
     this.renderer.setSize(w, h, false);
@@ -287,7 +293,7 @@ export class World {
     this.layerW.lerp(this.layerTarget, 1 - Math.exp(-dt * 5));
     const scanP = THREE.MathUtils.clamp(this.scan, 0, 1);
     const scanX = THREE.MathUtils.lerp(SCAN_FROM, SCAN_TO, scanP);
-    const scanning = scanP > 0.001 && scanP < 0.999 ? 1 : 0;
+    const scanning = THREE.MathUtils.smoothstep(scanP, 0.0, 0.04) * (1 - THREE.MathUtils.smoothstep(scanP, 0.96, 1.0));
 
     const tu = this.terrain.uniforms;
     tu.uSunDir.value.copy(lightDir);
@@ -389,13 +395,20 @@ export class World {
     }
     this.sky.mesh.position.copy(this.camera.position);
 
-    for (const fn of this.frameHooks) fn(this, k, tod);
     if (this.post) {
-      const golden = tod.sunVis * (1 - THREE.MathUtils.smoothstep(sunDir.y, 0.03, 0.32)) * (1 - tod.night);
-      this.post.update(time, { night: tod.night, golden, reduced: this.reduced });
-      this.post.render();
+      try {
+        const golden = tod.sunVis * (1 - THREE.MathUtils.smoothstep(sunDir.y, 0.03, 0.32)) * (1 - tod.night);
+        this.post.update(time, { night: tod.night, golden, reduced: this.reduced });
+        this.post.render();
+      } catch (err) {
+        console.warn('Lens pass failed during render; falling back to direct rendering.', err);
+        this.post.dispose?.();
+        this.post = null;
+        this.renderer.render(this.scene, this.camera);
+      }
     } else {
       this.renderer.render(this.scene, this.camera);
     }
+    for (const fn of this.frameHooks) fn(this, k, tod);
   }
 }

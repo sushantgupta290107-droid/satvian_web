@@ -1,14 +1,28 @@
-/** three.js needs WebGL 2. */
-export function hasWebGL2() {
+let webglProbe = null;
+
+function probeWebGL2() {
+  if (webglProbe) return webglProbe;
+  let supported = false;
+  let gpu = '';
   try {
     const c = document.createElement('canvas');
     const gl = c.getContext('webgl2');
-    if (!gl) return false;
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return true;
+    if (gl) {
+      supported = true;
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
   } catch {
-    return false;
+    supported = false;
   }
+  webglProbe = { supported, gpu };
+  return webglProbe;
+}
+
+/** three.js needs WebGL 2. */
+export function hasWebGL2() {
+  return probeWebGL2().supported;
 }
 
 /** Pick how much detail the 3D world draws on this device. ?quality=low|medium|high overrides. */
@@ -21,16 +35,7 @@ export function detectQuality() {
   const coarse = matchMedia('(pointer: coarse)').matches;
   const small = Math.min(screen.width, screen.height) < 600;
   const saveData = navigator.connection && navigator.connection.saveData;
-
-  let gpu = '';
-  try {
-    const gl = document.createElement('canvas').getContext('webgl2');
-    const info = gl.getExtension('WEBGL_debug_renderer_info');
-    gpu = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-  } catch {
-    /* ignore */
-  }
+  const { gpu } = probeWebGL2();
 
   if (saveData || /swiftshader|llvmpipe|software|basic render/i.test(gpu)) return 'low';
   if (coarse || small) return cores >= 8 && memory >= 6 ? 'medium' : 'low';

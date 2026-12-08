@@ -101,6 +101,18 @@ export function createTerrain() {
 
       vec3 lin(vec3 c) { return pow(c, vec3(2.2)); }
 
+      vec3 cropColor(int c) {
+        if (c == 0) return uCrops[0];
+        if (c == 1) return uCrops[1];
+        if (c == 2) return uCrops[2];
+        if (c == 3) return uCrops[3];
+        if (c == 4) return uCrops[4];
+        if (c == 5) return uCrops[5];
+        if (c == 6) return uCrops[6];
+        if (c == 7) return uCrops[7];
+        return uCrops[8];
+      }
+
       // Colour ramps are written in sRGB (like the legend swatches); light them in linear space.
       vec3 ramp3(float t, vec3 a, vec3 b, vec3 c) {
         vec3 s = t < 0.5 ? mix(a, b, t * 2.0) : mix(b, c, t * 2.0 - 1.0);
@@ -146,7 +158,7 @@ export function createTerrain() {
         // ── Field colour ──
         bool soil = crop == 6;
         float plant = (crop == 6 || crop == 7) ? 0.0 : 1.0;
-        vec3 albedo = uCrops[crop];
+        vec3 albedo = cropColor(crop);
         float fh1 = unit16(hf >> 16u);
         float fh2 = unit16(hf >> 7u);
         // Each field its own shade: sowing date, variety, soil.
